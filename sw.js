@@ -1,4 +1,4 @@
-const CACHE = 'passat-3bg-nexus-r8';
+const CACHE = 'passat-3bg-nexus-r9';
 const FILES = [
   './','./index.html','./manifest.webmanifest',
   './passat-variant.webp','./passat-sedan.webp','./wireframe-car.webp',

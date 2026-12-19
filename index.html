@@ -114,6 +114,59 @@
  .bottom-nav-btn.active{color:#37e1ff}
  .footer{padding-bottom:8px}
 }
+
+/* Touch devices in desktop-site mode (wide viewport on a phone): keep illustration proportions with vw sizing */
+@media(pointer:coarse) and (min-width:761px) and (max-width:1400px){
+ body{font-size:3.6vw}
+ .app-header{height:16vw;padding:0 4vw;gap:3vw}
+ .mobile-menu{display:grid;place-items:center;width:10vw;height:10vw;border:1px solid #245b79;border-radius:2.5vw;background:#071a2a;color:#a8e4ff;flex:none}
+ .mobile-menu svg{width:5vw;height:5vw}
+ .vw-mark{width:11vw;height:11vw;font-size:4.6vw}
+ .brand{font-size:5.2vw}.brand small{font-size:2vw;letter-spacing:.24em}
+ .header-right{margin-left:auto}.model-tag,.status{display:none}
+ .header-search{width:10vw;height:10vw}.header-search svg{width:5.4vw;height:5.4vw}
+ .layout{display:block;min-height:calc(100vh - 16vw)}
+ .sidebar{position:fixed;top:16vw;left:0;bottom:0;width:72vw;height:auto;transform:translateX(-103%);transition:transform .25s ease;box-shadow:18px 0 50px #0009;z-index:55;padding:5vw 3vw}
+ .sidebar.open{transform:translateX(0)}
+ .nav-btn{font-size:3.6vw;padding:3.2vw;gap:3vw}.nav-btn svg{width:5vw;height:5vw}
+ .nav-caption{font-size:2.4vw;padding:2vw 3vw}
+ .main{padding:3vw 3.5vw 27vw;max-width:none}
+ .hero{min-height:128vw;border-radius:5.5vw}
+ .hero-copy{padding:62vw 5vw 14vw;max-width:100%}
+ .eyebrow{font-size:2.6vw}
+ .hero h1{font-size:16vw;line-height:.88;margin:2.5vw 0 2vw}
+ .hero-copy p{font-size:3.9vw;max-width:100%}
+ .hero-image-wrap{width:100%;height:62%;top:0;bottom:auto}
+ .hero-car{width:112%;right:-6%;height:100%;object-fit:cover;object-position:center}
+ .hero-index{display:none}
+ .body-switch{right:3.5vw;transform:none;bottom:3.5vw}
+ .body-switch button{padding:1.8vw 2.6vw;font-size:2.1vw}
+ .home-search{margin:-6vw 2vw 3vw;padding:2vw 2vw 2vw 4.5vw;border-radius:4.5vw;gap:2.5vw}
+ .home-search svg{width:5.4vw;height:5.4vw}
+ .home-search input{font-size:3.9vw;padding:2.5vw 0}
+ .home-search button{display:none}
+ .vehicle-profile-card{padding:4vw;border-radius:4.5vw}
+ .vehicle-profile-card small{font-size:2.6vw}
+ .vehicle-profile-card strong{font-size:4.4vw}
+ .profile-set-btn{padding:3vw 5.5vw;font-size:3.6vw}
+ .section-head{margin:5.5vw 0 3vw}
+ .section-head h2{font:800 4.9vw Inter,sans-serif;letter-spacing:.02em}
+ .section-all{font-size:3.6vw}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw}
+ .module-card{min-height:38vw;padding:3.5vw;border-radius:4.5vw}
+ .module-card strong{font-size:4.1vw;line-height:1.25}
+ .module-card:last-child{grid-column:1/-1;min-height:35vw}
+ .dashboard-grid,.content-grid{grid-template-columns:1fr;gap:3.5vw;margin-top:3.5vw}
+ .quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5vw;margin-top:3.5vw}
+ .quick-card{min-height:24vw;font-size:3vw}
+ .panel-head h3{font-size:4.6vw}.panel-head p{font-size:3vw}
+ .page-title h2{font-size:7vw}
+ .form-grid{grid-template-columns:1fr}
+ .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);padding:2vw 1.5vw calc(2vw + env(safe-area-inset-bottom));background:rgba(4,13,23,.94);backdrop-filter:blur(18px);border-top:1px solid #174f6e}
+ .bottom-nav-btn{border:0;background:transparent;color:#8ca4b8;display:flex;flex-direction:column;align-items:center;gap:.8vw;padding:1.5vw .5vw;font-size:2.9vw;font-weight:600;cursor:pointer;border-radius:3vw}
+ .bottom-nav-btn svg{width:6vw;height:6vw}
+ .bottom-nav-btn.active{color:#37e1ff}
+}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
@@ -140,7 +193,7 @@
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · RELEASE 08<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · RELEASE 09<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
@@ -245,7 +298,7 @@
  <div class="list-row"><div class="row-icon">VCDS</div><div class="row-main"><strong>Ross-Tech Wiki – VW Passat 3B</strong><small>VAG diagnosztikai vezérlők, hibakódok és VCDS tudásanyag.</small><a href="https://wiki.ross-tech.com/wiki/index.php/VW_Passat_%283B%29" target="_blank" rel="noopener">Megnyitás ↗</a></div><span class="row-tag">DIAGNOSZTIKA</span></div>
  <div class="list-row"><div class="row-icon">DATA</div><div class="row-main"><strong>ADAC Gebrauchtwageninformation</strong><small>Passat generációk, karosszériaváltozatok és típusadatok.</small><a href="https://assets.adac.de/image/upload/Autodatenbank/GWInfo/gw0035-vw-passat-1996-2005-diesel-bericht.pdf" target="_blank" rel="noopener">PDF megnyitása ↗</a></div><span class="row-tag">ADAC</span></div>
  </div></div></section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · RELEASE 08</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · RELEASE 09</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 </main></div>
 <nav class="bottom-nav" aria-label="Fő navigáció">
  <button class="bottom-nav-btn active" data-bottom-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Kezdőlap</span></button>
