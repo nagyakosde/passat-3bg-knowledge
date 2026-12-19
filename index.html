@@ -57,14 +57,71 @@
 .catalog-category-products .catalog-product{margin:0;min-width:0}
 .catalog-category-empty{padding:12px;border:1px dashed rgba(100,160,185,.25);border-radius:9px;color:var(--muted,#91a9b8);font-size:12px}
 .catalog-category-empty strong{color:#d5e7f0}
+
+/* PASSAT NEXUS redesign (approved illustration, 2026-12-19): cleaner premium home, mobile bottom nav */
+.header-search{width:40px;height:40px;border:0;background:transparent;color:#e7f6ff;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.header-search svg{width:21px;height:21px}
+.header-search:hover{background:#0a2b40;color:#37e1ff}
+.hero{border-radius:24px;border-color:#155d83}
+.hero-copy p{font-size:16px;color:#e6f2fa}
+.home-search{position:relative;z-index:5;display:flex;align-items:center;gap:10px;margin:-26px 18px 14px;padding:8px 8px 8px 18px;border:1px solid #1c6b96;border-radius:18px;background:rgba(6,23,37,.92);backdrop-filter:blur(16px);box-shadow:0 18px 38px #0009}
+.home-search svg{width:21px;height:21px;color:#37e1ff;flex:none}
+.home-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#eff8ff;font-size:15px;padding:10px 0}
+.home-search input::placeholder{color:#8ca4b8}
+.home-search button{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(120deg,#19b8f2,#0788c9);color:#fff;font-weight:800;cursor:pointer}
+.vehicle-profile-card{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 6px;padding:18px;border:1px solid #174f6e;border-radius:18px;background:linear-gradient(145deg,#0a2234,#061522)}
+.vehicle-profile-card small{display:block;color:#37e1ff;font-size:10px;font-weight:800;letter-spacing:.22em;margin-bottom:5px}
+.vehicle-profile-card strong{font-size:19px;color:#eff8ff}
+.profile-set-btn{border:0;border-radius:999px;padding:12px 24px;background:linear-gradient(120deg,#2ec5f7,#0798d8);color:#04263a;font-weight:900;cursor:pointer;flex:none}
+.section-all{border:0;background:transparent;color:#37e1ff;font-weight:700;cursor:pointer;font-size:14px}
+.module-grid{gap:14px}
+.module-card{min-height:190px;align-items:flex-start;justify-content:flex-end;padding:16px;border-radius:18px;border-color:#174f6e;text-align:left}
+.module-card .tile-asset{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.module-card:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(2,10,18,.88));z-index:1}
+.module-card strong{position:relative;z-index:2;font:800 19px Inter,sans-serif;letter-spacing:0;text-transform:none;text-shadow:0 2px 10px #000}
+.module-card:hover{transform:translateY(-3px);border-color:#37e1ff}
+.glass-panel,.quick-card{border-radius:18px}
+.bottom-nav{display:none}
+@media(max-width:760px){
+ .app-header{height:68px}
+ .header-right{margin-left:auto}
+ .header-search{width:38px;height:38px}
+ .status{display:none}
+ .main{padding:12px 14px 104px}
+ .hero{min-height:520px;border-radius:22px}
+ .hero-copy{padding:250px 20px 54px}
+ .hero h1{font-size:64px;line-height:.88;margin:10px 0 8px}
+ .hero-copy p{font-size:15px;max-width:100%}
+ .hero-image-wrap{width:100%;height:62%;top:0;bottom:auto}
+ .hero-car{width:112%;right:-6%;height:100%;object-fit:cover;object-position:center}
+ .hero-index{display:none}
+ .body-switch{right:14px;transform:none;bottom:14px}
+ .body-switch button{padding:7px 10px;font-size:8px}
+ .home-search{margin:-24px 8px 12px}
+ .home-search button{display:none}
+ .vehicle-profile-card{padding:16px}
+ .vehicle-profile-card strong{font-size:17px}
+ .profile-set-btn{padding:11px 20px}
+ .section-head{margin:22px 2px 12px}
+ .section-head h2{font:800 19px Inter,sans-serif;letter-spacing:.02em}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .module-card{min-height:150px;padding:14px}
+ .module-card strong{font-size:16px;line-height:1.25}
+ .module-card:last-child{grid-column:1/-1;min-height:140px}
+ .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(4,13,23,.94);backdrop-filter:blur(18px);border-top:1px solid #174f6e}
+ .bottom-nav-btn{border:0;background:transparent;color:#8ca4b8;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:11px;font-weight:600;cursor:pointer;border-radius:12px}
+ .bottom-nav-btn svg{width:23px;height:23px}
+ .bottom-nav-btn.active{color:#37e1ff}
+ .footer{padding-bottom:8px}
+}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
 <body>
 <header class="app-header">
  <button class="mobile-menu" id="mobileMenu" aria-label="Menü megnyitása"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
- <div class="vw-mark" aria-label="Volkswagen">VW</div><div class="brand">PASSAT 3BG <span>NEXUS</span><small>INTERAKTÍV MŰSZAKI KÖZPONT</small></div>
- <div class="header-right"><span class="status">RENDSZER KÉSZ</span><span class="model-tag"><b>PASSAT B5 / B5.5 · TYPE 3B / 3BG</b>1996 — 2005 · VAG PLATFORM</span></div>
+ <div class="vw-mark" aria-label="Volkswagen">VW</div><div class="brand">PASSAT <span>NEXUS</span><small>B5 / B5.5 MŰSZAKI KÖZPONT</small></div>
+ <div class="header-right"><button class="header-search" id="headerSearch" aria-label="Keresés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><span class="status">RENDSZER KÉSZ</span><span class="model-tag"><b>PASSAT B5 / B5.5 · TYPE 3B / 3BG</b>1996 — 2005 · VAG PLATFORM</span></div>
 </header>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -83,20 +140,22 @@
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT 3BG NEXUS · RELEASE 05<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · RELEASE 08<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
  <section class="hero" id="hero">
-  <div class="hero-copy"><div class="eyebrow">VOLKSWAGEN · TYPE 3BG · B5.5</div><h1>ENGINEERED<br><span>TO EXPLORE.</span></h1><p>A Passat 3BG digitális műszaki központja. Ismerd meg a rendszereket, keresd az alkatrészeket, és rendszerezd a saját autód adatait.</p><div class="hero-actions"><button class="primary-btn" data-go="explorer">JÁRMŰ FELFEDEZÉSE ↗</button><button class="outline-btn" data-go="profile">JÁRMŰ PROFILJA</button></div></div>
+  <div class="hero-copy"><div class="eyebrow">VOLKSWAGEN · TYPE 3BG</div><h1>PASSAT<br><span>NEXUS</span></h1><p>Minden műszaki tudás egy helyen.</p></div>
   <div class="hero-index"><b>3BG / B5.5</b>2000 — 2005</div>
   <div class="hero-image-wrap"><img class="hero-car variant" src="./passat-variant.webp" alt="Volkswagen Passat 3BG Variant – fotórealisztikus látványkép"><img class="hero-car sedan" id="sedanHero" src="./passat-sedan.webp" alt="Volkswagen Passat 3BG Limuzin – a Varianttal egységes, kék filmes látványvilág"></div>
   <div class="body-switch"><button class="active" id="variantBtn">VARIANT / KOMBI</button><button id="sedanBtn">SEDAN / LIMUZIN</button></div><div class="hero-glow"></div>
  </section>
- <div class="section-head"><div><small>VÁLASSZ RENDSZERT</small><h2>FŐ MŰSZAKI MODULOK</h2></div><small>01 / 08 · NEXUS CORE</small></div>
+ <form class="home-search" id="homeSearchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="homeSearch" type="search" autocomplete="off" placeholder="Keresés: hibakód, motorkód, alkatrész…" aria-label="Keresés: hibakód, motorkód, alkatrész"><button type="submit">Keresés</button></form>
+ <div class="vehicle-profile-card"><div><small>JÁRMŰPROFIL</small><strong id="homeProfileSummary">3BG Variant · 2000–2005</strong></div><button class="profile-set-btn" data-go="profile">Beállítás</button></div>
+ <div class="section-head"><div><h2>FŐ MŰSZAKI MODULOK</h2></div><button class="section-all" data-go="explorer">Összes ›</button></div>
  <div class="module-grid">
   <button class="module-card" data-go="engine"><img class="tile-asset" src="./module-engine.webp" alt=""><strong>Motor és vezérlés</strong></button>
-  <button class="module-card" data-go="chassis"><img class="tile-asset" src="./module-brakes.webp" alt=""><strong>Futómű és fékek</strong></button>
+  <button class="module-card" data-go="chassis"><img class="tile-asset" src="./module-brakes.webp" alt=""><strong>Futómű és fék</strong></button>
   <button class="module-card" data-go="engine"><img class="tile-asset" src="./module-turbo.webp" alt=""><strong>Turbó és töltőlevegő</strong></button>
   <button class="module-card" data-go="electrics"><img class="tile-asset" src="./module-electrical.webp" alt=""><strong>Elektromos rendszer</strong></button>
   <button class="module-card" data-go="catalog"><img class="tile-asset" src="./module-body.webp" alt=""><strong>Karosszéria és belső tér</strong></button>
@@ -186,8 +245,15 @@
  <div class="list-row"><div class="row-icon">VCDS</div><div class="row-main"><strong>Ross-Tech Wiki – VW Passat 3B</strong><small>VAG diagnosztikai vezérlők, hibakódok és VCDS tudásanyag.</small><a href="https://wiki.ross-tech.com/wiki/index.php/VW_Passat_%283B%29" target="_blank" rel="noopener">Megnyitás ↗</a></div><span class="row-tag">DIAGNOSZTIKA</span></div>
  <div class="list-row"><div class="row-icon">DATA</div><div class="row-main"><strong>ADAC Gebrauchtwageninformation</strong><small>Passat generációk, karosszériaváltozatok és típusadatok.</small><a href="https://assets.adac.de/image/upload/Autodatenbank/GWInfo/gw0035-vw-passat-1996-2005-diesel-bericht.pdf" target="_blank" rel="noopener">PDF megnyitása ↗</a></div><span class="row-tag">ADAC</span></div>
  </div></div></section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · RELEASE 07</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · RELEASE 08</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 </main></div>
+<nav class="bottom-nav" aria-label="Fő navigáció">
+ <button class="bottom-nav-btn active" data-bottom-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>Kezdőlap</span></button>
+ <button class="bottom-nav-btn" data-bottom-page="explorer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 11 2-5h10l2 5M3 14h18l-1 5h-3v-2H7v2H4z"/><circle cx="7" cy="13" r="1"/><circle cx="17" cy="13" r="1"/></svg><span>Autó</span></button>
+ <button class="bottom-nav-btn" id="bottomSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Keresés</span></button>
+ <button class="bottom-nav-btn" data-bottom-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg><span>Szerviz</span></button>
+ <button class="bottom-nav-btn" data-bottom-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></button>
+</nav>
 <div class="drawer-backdrop" id="drawerBackdrop"><aside class="drawer"><button class="drawer-close" id="drawerClose">BEZÁR ×</button><div class="eyebrow">NEXUS COMPONENT</div><h2 id="drawerTitle">Műszaki részlet</h2><p id="drawerText"></p><div class="drawer-section" id="drawerBody"></div><div class="drawer-section"><button class="primary-btn" data-go="catalog" id="drawerCatalog">KAPCSOLÓDÓ ALKATRÉSZEK</button></div></aside></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -673,6 +739,36 @@ function renderFluids(){const p=getSavedVehicle(),fit=getFluidFitment(p),gb=getG
 function showFluid(name){const x=fluidExtra.find(z=>z[0]===name);if(!x)return;const p=getSavedVehicle(),fit=getFluidFitment(p),gb=getGearboxFitment(p);const value=fluidDetails(name,p,fit,gb),src=fluidSourceFor(name,fit,gb);let note='';if(name==='Hűtőfolyadék')note=FLUID_REFERENCE.coolant.notes;else if(name==='Fékfolyadék')note=FLUID_REFERENCE.brake.notes;else if(name==='Szervokormány-folyadék')note=FLUID_REFERENCE.powerSteering.notes;else if(name==='Ablakmosó folyadék')note=FLUID_REFERENCE.washer.notes;else if(name==='Üzemanyag')note=FLUID_REFERENCE.fuel.notes;else if(name.includes('4Motion')||name.includes('differenciálmű')||name.includes('végáttétel'))note=FLUID_REFERENCE.gear4.notes;else if(name.includes('Klíma'))note=FLUID_REFERENCE.ac.notes;else if(gb.rec)note=gb.rec.service||'';
  $('#drawerTitle').textContent=x[0];$('#drawerText').textContent=x[1];$('#drawerBody').innerHTML=`<div class="drawer-section"><div class="eyebrow">A MENTETT JÁRMŰ ADATAI</div><p>${[p.profileYear,p.profileGeneration,fit.engineLabel,p.profileDrive,p.profileGearType==='manual'?'Kézi váltó':p.profileGearType==='automatic'?'Automata váltó':'Váltótípus nincs megadva',p.profileGearSpeeds?p.profileGearSpeeds+' fokozat':'',p.profileGear?'Váltókód: '+p.profileGear:'Váltókód nincs megadva',p.profileAcComp?'Klímakompresszor: '+p.profileAcComp:'',p.profileBuildMonth?'Gyártási hónap: '+p.profileBuildMonth:'',p.profileDriveSide==='RHD'?'Jobbkormányos':'Balkormányos'].filter(Boolean).join(' · ')||'Nincs mentett profil.'}</p><div class="info-box">${value}</div></div><div class="drawer-section"><div class="eyebrow">AZONOSÍTÁSI FELTÉTEL</div><p>${x[2]}</p></div><div class="drawer-section"><div class="eyebrow">ELLENŐRZÉS / CSERE</div><p>${x[3]}</p></div><div class="info-box">${x[4]}</div>${note?`<p class="muted small">${note}</p>`:''}<p class="muted small">Forrás: ${src.source} A teljes feltöltési, részleges csere- és átöblítési mennyiségek nem felcserélhetők. Ahol az adat járműazonosítótól vagy kompresszortípustól függ, ezt az adatlap jelzi.</p>${src.url?`<p><a href="${src.url}" target="_blank" rel="noopener">Adatforrás megnyitása</a></p>`:''}<div class="btn-row"><button class="primary-btn" onclick="document.getElementById('drawerBackdrop').classList.remove('open');go('profile')">JÁRMŰPROFIL ELLENŐRZÉSE</button></div>`;$('#drawerBackdrop').classList.add('open');}
 renderFluids();
+
+
+/* PASSAT NEXUS redesign: home search routing, profile summary, bottom nav */
+(function(){
+  function focusHomeSearch(){go('home');setTimeout(()=>{const i=$('#homeSearch');if(i){i.scrollIntoView({behavior:'smooth',block:'center'});i.focus({preventScroll:true});}},80);}
+  const hs=$('#headerSearch'); if(hs)hs.onclick=focusHomeSearch;
+  const bs=$('#bottomSearch'); if(bs)bs.onclick=focusHomeSearch;
+  $$('[data-bottom-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.bottomPage)));
+  const form=$('#homeSearchForm');
+  if(form)form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const q=($('#homeSearch').value||'').trim(); if(!q){focusHomeSearch();return;}
+    const low=q.toLowerCase();
+    let page='catalog',input='#catalogSearch';
+    if(/^[pcbu]\d{4}$/i.test(q)||low.includes('hibakód')||low.includes('hibakod')||low.includes('vcds')||low.includes('dtc')){page='diagnostics';input='#dtcSearch';}
+    else if(/^[a-z]{3}$/i.test(q)||low.includes('motorkód')||low.includes('motorkod')||low.includes('tdi')||low.includes('benzines')){page='generations';input='#engineCodeSearch';}
+    go(page);
+    const target=$(input);
+    if(target){target.value=/^[pcbu]\d{4}$/i.test(q)||/^[a-z]{3}$/i.test(q)?q.toUpperCase():q;target.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'center'}),80);}
+  });
+  function updateHomeProfile(){
+    const el=$('#homeProfileSummary'); if(!el)return;
+    let p={}; try{p=JSON.parse(localStorage.getItem('p3bg-profile')||'{}')}catch(e){}
+    const parts=[p.profileGeneration,p.profileBody,p.profileYear,p.profileEngine].filter(Boolean);
+    el.textContent=parts.length?parts.join(' · '):'3BG Variant · 2000–2005';
+  }
+  updateHomeProfile();
+  const origGo=go;
+  go=function(page){origGo(page);$$('.bottom-nav-btn[data-bottom-page]').forEach(b=>b.classList.toggle('active',b.dataset.bottomPage===page));if(page==='home')updateHomeProfile();};
+})();
 
 if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script>
