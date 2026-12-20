@@ -309,6 +309,158 @@ img,svg,video{max-width:100%}
 
 .hs-label{width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:center}
 @media(max-width:480px){.hs-label{font-size:10px;padding:3px 8px}}
+
+/* KIADÁS 21: teljes mobilos vizuális audit – örökölt óriás betűk, levágódó ikonok, asztali nézetű telefon arányai */
+.row-tag{font-size:10px;font-weight:700;letter-spacing:.06em;color:#79d8fa;border:1px solid #1b668a;border-radius:20px;padding:5px 9px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
+.list-row .row-icon{font:800 11px Inter,sans-serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+.panel-head .panel-icon{font-size:15px}
+.searchbox input{font-size:14px}
+.searchbox input::placeholder{font-size:14px;color:#8ca4b8}
+.drawer-close{font-size:11px;font-weight:700}
+.catalog-category-trigger .row-main strong{font-size:13px}
+.catalog-category-trigger .row-main small{font-size:11px}
+.home-search-result{font-size:13px}
+.home-search-result small{font-size:11px}
+.list-row .row-main a{font-size:11px;font-weight:700}
+.muted{font-size:12px}
+.small{font-size:11px}
+.zone-detail p{font-size:13px;line-height:1.6}
+@media(max-width:760px){
+ .field input,.field select{font-size:14px}
+ .fitment-controls select,.fitment-controls input{font-size:14px}
+ .page-title h1{font-size:clamp(28px,9vw,38px)}
+ .content-panel h2{font-size:19px;overflow-wrap:anywhere}
+ .catalog-products-head{flex-wrap:wrap;gap:8px}
+ .catalog-products-head h2{font-size:21px}
+ .zone-detail h2{font-size:24px}
+ .obd-download-btn{font-size:14px;padding:16px 14px}
+ .drawer{padding:18px}
+ .drawer h2{font-size:24px;overflow-wrap:anywhere}
+}
+@media(pointer:coarse) and (min-width:761px) and (max-width:1400px){
+ .page-title{margin-bottom:5vw}
+ .page-title h1{font-size:10.5vw}
+ .page-title p{font-size:3.1vw;margin-top:2vw}
+ .content-panel{padding:5vw;border-radius:5vw}
+ .content-panel h2{font-size:5.6vw;margin-bottom:3vw}
+ .list{gap:2.2vw}
+ .list-row{padding:3.3vw;gap:3.3vw;border-radius:3.5vw}
+ .list-row .row-icon{width:9.5vw;height:9.5vw;font-size:3vw;border-radius:2.2vw}
+ .list-row .row-icon svg{width:5vw}
+ .list-row strong{font-size:3.4vw}
+ .list-row small{font-size:2.9vw;margin-top:.6vw}
+ .list-row .row-main a{font-size:3vw}
+ .row-tag{font-size:2.6vw;padding:1.2vw 2.4vw}
+ .searchbox{margin:3.3vw 0}
+ .searchbox input{font-size:3.9vw;padding:3.6vw 4vw 3.6vw 11.5vw;border-radius:2vw}
+ .searchbox input::placeholder{font-size:3.9vw}
+ .searchbox svg{width:4.7vw;left:4vw;top:3.8vw}
+ .chip-row{gap:2vw;margin:3.3vw 0}
+ .chip{font-size:2.8vw;padding:2vw 3vw}
+ .notice,.info-box{font-size:3.1vw;padding:3.6vw;margin:3.3vw 0;line-height:1.55}
+ .primary-btn,.outline-btn,.ghost-btn{font-size:2.9vw;padding:3vw 4.2vw;border-radius:3vw}
+ .btn-row{gap:2.5vw;margin-top:4vw}
+ .field{font-size:3vw;gap:1.7vw}
+ .field input,.field select{font-size:3.9vw;padding:3vw;border-radius:2vw}
+ .field small{font-size:2.6vw}
+ .form-grid{gap:3.3vw}
+ table{font-size:2.9vw;min-width:145vw}
+ th{font-size:2.5vw}
+ th,td{padding:2.8vw 2.2vw}
+ .empty{font-size:3.1vw;padding:5vw}
+ .muted{font-size:3.3vw}
+ .small{font-size:3.1vw}
+ .spec-content{padding:3.3vw 4.5vw 5vw}
+ .spec-row{font-size:3.1vw;padding:2.6vw 3vw;gap:3vw}
+ .spec-placeholder{font-size:3.1vw;padding:4vw}
+ .spec-placeholder strong{font-size:3.4vw}
+ .panel-head{padding:4vw 4.5vw 0;gap:3.3vw}
+ .panel-head .panel-icon{width:9vw;height:9vw;font-size:4.2vw;border-radius:2.4vw}
+ .diagram-caption{font-size:2.4vw;left:5vw;bottom:3.3vw}
+ .quick-card{padding:3.6vw 2vw;gap:2vw}
+ .quick-card svg{width:7vw;height:7vw}
+ .quick-card span{font-size:3.1vw}
+ .section-head small{font-size:2.6vw}
+ .obd-home-card{padding:4.5vw;gap:4vw;border-radius:5vw}
+ .obd-home-card img{display:none}
+ .obd-home-card small{font-size:2.6vw}
+ .obd-home-card strong{font-size:6.5vw}
+ .obd-home-card p{font-size:3.3vw}
+ .home-search-result{padding:3.3vw 4vw}
+ .home-search-result strong{font-size:3.6vw}
+ .home-search-result small{font-size:3vw}
+ .home-search-empty{font-size:3.3vw;padding:4vw}
+ .view-switch{gap:1.7vw;padding:1.7vw;border-radius:4.5vw;margin:4vw 0}
+ .view-switch button{font-size:4vw;padding:3.3vw 2vw;border-radius:3vw}
+ .layer-chips{gap:2.2vw;margin:4vw 0}
+ .layer-chips button{font-size:3.6vw;padding:2.8vw 4.2vw;border-radius:3.3vw}
+ .hotspot{width:6.5vw;height:6.5vw}
+ .hotspot .hs-label{font-size:2.9vw;padding:1.1vw 2.4vw;border-radius:2.2vw}
+ .zone-detail{padding:5vw;border-radius:5vw;margin-top:4vw}
+ .zone-detail h2{font-size:7.5vw}
+ .zone-detail .zone-sub{font-size:3.6vw}
+ .zone-detail p{font-size:3.6vw}
+ .zone-actions{gap:2.8vw;margin-top:4vw}
+ .zone-actions button{font-size:4vw;padding:3.9vw;border-radius:3.6vw}
+ .zone-list{gap:2.2vw;margin-top:3.3vw;grid-template-columns:repeat(auto-fill,minmax(38vw,1fr))}
+ .zone-list button{font-size:3.6vw;padding:2.8vw 3.3vw;border-radius:3vw}
+ .explorer-tools{gap:2.2vw;margin-top:3.3vw}
+ .catalog-products-head{margin:6.5vw 0 3.3vw;padding-top:5vw;flex-wrap:wrap;gap:2vw}
+ .catalog-products-head h2{font-size:6.4vw}
+ .catalog-products{grid-template-columns:1fr;gap:3.3vw}
+ .catalog-product{padding:4.2vw;border-radius:4.5vw}
+ .catalog-product h3{font-size:4.5vw;margin:2.5vw 0 1.4vw}
+ .catalog-product p{font-size:3.1vw;margin:1.4vw 0}
+ .part-type,.fit-badge{font-size:2.6vw;padding:1.4vw 2.2vw}
+ .product-link{font-size:2.9vw;padding:2.6vw 3.3vw;margin-top:2.8vw}
+ .catalog-coupon-inline{font-size:3.3vw;padding:3vw 3.3vw;gap:2.8vw;border-radius:3.3vw}
+ .catalog-category{border-radius:3.3vw;margin:2.2vw 0}
+ .catalog-category-trigger{padding:3.3vw;gap:3.3vw}
+ .catalog-category-trigger .row-main strong{font-size:3.6vw}
+ .catalog-category-trigger .row-main small{font-size:3vw;margin-top:.8vw}
+ .catalog-category-trigger .category-count{font-size:2.8vw;padding:1.1vw 2vw}
+ .catalog-category-body{padding:0 3.3vw 3.3vw}
+ .catalog-category-products{gap:2.8vw;padding-top:2.8vw}
+ .catalog-category-empty{font-size:3.3vw;padding:3.3vw}
+ .autodoc-promo{padding:5vw;border-radius:5vw;margin:5vw 0}
+ .autodoc-mark{font-size:5.5vw}
+ .autodoc-featured{font-size:2.6vw;padding:1.4vw 2.2vw}
+ .autodoc-promo h3{font-size:5.8vw;margin:2.8vw 0 1.1vw}
+ .autodoc-promo p{font-size:3.1vw}
+ .coupon-copy{font-size:3.1vw;padding:3.3vw}
+ .autodoc-promo>small{font-size:2.6vw}
+ .nexus-fitment-panel{margin-top:5vw}
+ .nexus-fitment-panel h2{font-size:6vw}
+ .fitment-profile{gap:2vw;margin:3.3vw 0;padding:3vw;border-radius:2.8vw}
+ .fitment-token{font-size:2.9vw;padding:1.7vw 2.2vw}
+ .fitment-controls{gap:2.8vw;margin:3.3vw 0}
+ .fitment-controls .field{font-size:3.1vw}
+ .fitment-controls select,.fitment-controls input{font-size:3.9vw;padding:3vw;border-radius:2.2vw}
+ .fitment-status{font-size:3.1vw;padding:2.8vw 3.3vw;margin:2.8vw 0}
+ .fitment-results{grid-template-columns:1fr;gap:2.8vw}
+ .fitment-card{padding:3.3vw;border-radius:2.8vw}
+ .fitment-card h3{font-size:4.2vw;margin:2vw 0}
+ .fitment-card p{font-size:3.1vw}
+ .fitment-tag{font-size:2.8vw;padding:1.4vw 2vw}
+ .fitment-card a{font-size:3.1vw;padding:2.2vw 2.8vw}
+ .fitment-empty{font-size:3.1vw;padding:4.2vw}
+ .obd-download-btn{font-size:4.2vw;padding:5vw;gap:3.3vw;border-radius:4.5vw}
+ .obd-download-btn svg{width:6.5vw;height:6.5vw}
+ .obd-version-info{font-size:3.3vw;margin:2.8vw 0}
+ .obd-feature-list{gap:2.5vw;margin-top:4vw}
+ .obd-steps{gap:2.8vw;margin-top:3.3vw}
+ .obd-steps li{font-size:3.6vw;padding:3.3vw 4vw;gap:3.6vw;border-radius:3.5vw}
+ .obd-steps li:before{width:7.2vw;height:7.2vw;font-size:3.3vw}
+ .drawer{width:92vw;padding:6vw}
+ .drawer h2{font-size:7.5vw;margin:6.5vw 0 2.2vw}
+ .drawer p{font-size:3.4vw}
+ .drawer-close{font-size:3vw;padding:2vw 2.8vw;border-radius:1.7vw}
+ .drawer .drawer-section{margin-top:4.5vw;padding-top:4vw}
+ .side-foot{font-size:2.6vw;padding:3.3vw;margin:3.3vw 2vw 0}
+ .footer{font-size:2.6vw;flex-direction:column;gap:2vw}
+ .legal-note{font-size:3.1vw;margin:0 0 5vw;padding:4vw;border-radius:3.3vw}
+ .pwa-bar{font-size:3.6vw;left:4vw;right:4vw;bottom:24vw;padding:3.6vw;border-radius:4vw}
+}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
@@ -338,7 +490,7 @@ img,svg,video{max-width:100%}
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 20<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 21<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
@@ -503,7 +655,7 @@ img,svg,video{max-width:100%}
   </ol>
  </div>
 </section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 20</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 21</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 <div class="legal-note">A PASSAT NEXUS független, rajongói tudástár: <strong>nem hivatalos Volkswagen-oldal</strong>, a Volkswagen AG-val nem áll kapcsolatban. A Volkswagen és a Passat a Volkswagen AG védjegyei. A műszaki adatok tájékoztató jellegűek; javítás előtt mindig a járműhöz tartozó gyári dokumentáció az irányadó. A katalógusban szereplő kupon reklám. <button class="legal-link" type="button" data-go="sources">Adatkezelési tájékoztató</button></div>
 </main></div>
 <div class="pwa-bar" id="pwaBar" hidden><span id="pwaBarText"></span><span style="display:flex;gap:8px;flex:none"><button class="primary-btn" type="button" id="pwaBarAction">Telepítés</button><button class="ghost-btn" type="button" id="pwaBarClose" aria-label="Bezárás">×</button></span></div>
