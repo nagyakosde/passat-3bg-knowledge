@@ -20,5 +20,46 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "id": "./",
+  "description": "Magyar műszaki tudásközpont Volkswagen Passat B5 / B5.5 modellekhez: hibakódok, motorkódok, katalógus, szerviznapló.",
+  "categories": [
+    "utilities",
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Diagnosztika és hibakódok",
+      "short_name": "Hibakódok",
+      "url": "./#diagnosztika",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Alkatrészkatalógus",
+      "short_name": "Katalógus",
+      "url": "./#katalogus",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Szerviznapló",
+      "short_name": "Szerviz",
+      "url": "./#szerviz",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

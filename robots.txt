@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nagyakosde.github.io/passat-3bg-knowledge/sitemap.xml
