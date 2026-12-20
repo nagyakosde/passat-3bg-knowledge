@@ -235,6 +235,22 @@
 .zone-list button{text-align:left;border:1px solid #24536d;border-radius:11px;padding:10px 12px;background:rgba(6,21,34,.8);color:#dff4ff;font:700 13px Inter,sans-serif;cursor:pointer}
 .zone-list button.active{border-color:#37e1ff;background:#0d2c44}
 .explorer-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.obd-home-card{display:flex;align-items:center;gap:16px;margin:14px 0 6px;padding:16px 18px;border:1px solid #1b7fb8;border-radius:18px;background:linear-gradient(120deg,#0a2c44,#061522 70%);box-shadow:0 0 24px #008ede2b;cursor:pointer;width:100%;text-align:left;color:inherit}
+.obd-home-card img{width:118px;height:72px;object-fit:cover;border-radius:12px;border:1px solid #1b6387;flex:none}
+.obd-home-card small{display:block;color:#47d9ff;font:700 9px Inter,sans-serif;letter-spacing:.27em}
+.obd-home-card strong{display:block;font:900 24px 'Barlow Condensed',sans-serif;letter-spacing:.05em;margin:2px 0}
+.obd-home-card p{margin:0;color:#b9d9e9;font-size:12px}
+.obd-home-card .obd-home-cta{margin-left:auto;flex:none}
+@media(max-width:760px){.obd-home-card img{display:none}.obd-home-card strong{font-size:21px}}
+.obd-download-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px 20px;font-size:15px;border-radius:6px 16px 6px 16px;color:#fff;text-align:center}
+.obd-download-btn svg{width:24px;height:24px;flex:none}
+.obd-version-info{text-align:center;color:#9fd8f2;font-size:12px;margin:10px 0 2px}
+.obd-feature-list{display:grid;gap:9px;margin-top:14px}
+.obd-steps{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none;counter-reset:obdstep}
+.obd-steps li{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border:1px solid #143d57;background:#061522;border-radius:5px 12px 5px 12px;color:#c5e2f1;font-size:13px}
+.obd-steps li:before{counter-increment:obdstep;content:counter(obdstep);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,#0877b6,#073758);border:1px solid #168dc0;color:#fff;font-weight:800;font-size:12px}
+.obd-steps b{color:#fff}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
@@ -259,11 +275,12 @@
  <button class="nav-btn" data-page="catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4zM20 4h-4a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h4z"/></svg>Alkatrészkatalógus</button>
  <div class="nav-caption">SZERVIZ ÉS DIAGNOSZTIKA</div>
  <button class="nav-btn" data-page="diagnostics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M7 12h3m4 0h3m-10 3h10"/></svg>Diagnosztika / VCDS</button>
+ <button class="nav-btn" data-page="nagyobd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Nagy OBD alkalmazás</button>
  <button class="nav-btn" data-page="fluids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg>Folyadékok és adatok</button>
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 13<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 14<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
@@ -276,6 +293,7 @@
  <form class="home-search" id="homeSearchForm" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="homeSearch" type="search" autocomplete="off" placeholder="Keresés: hibakód, motorkód, alkatrész…" aria-label="Keresés: hibakód, motorkód, alkatrész"><button type="submit">Keresés</button></form>
  <div class="home-search-results" id="homeSearchResults" role="listbox" aria-label="Keresési találatok" hidden></div>
  <div class="vehicle-profile-card"><div><small>JÁRMŰPROFIL</small><strong id="homeProfileSummary">3BG Variant · 2000–2005</strong></div><button class="profile-set-btn" data-go="profile">Beállítás</button></div>
+ <button class="obd-home-card" data-go="nagyobd" aria-label="Nagy OBD alkalmazás letöltése"><img loading="lazy" decoding="async" src="./passat-variant.webp" alt=""><span><small>ANDROID ALKALMAZÁS · LETÖLTÉS</small><strong>NAGY OBD</strong><p>Magyar nyelvű VW diagnosztika a telefonodra: élő adatok és hibakódok Bluetooth ELM327 olvasóval.</p></span><span class="primary-btn obd-home-cta">Letöltés</span></button>
  <div class="section-head"><div><h2>FŐ MŰSZAKI MODULOK</h2></div><button class="section-all" id="sectionAllBtn" type="button">Összes ›</button></div>
  <div class="module-grid" id="moduleGrid">
   <button class="module-card" data-go="engine"><img class="tile-asset" loading="lazy" decoding="async" src="./module-engine.webp" alt=""><strong>Motor és vezérlés</strong></button>
@@ -393,7 +411,41 @@
  <div class="list-row"><div class="row-icon">VCDS</div><div class="row-main"><strong>Ross-Tech Wiki – VW Passat 3B</strong><small>VAG diagnosztikai vezérlők, hibakódok és VCDS tudásanyag.</small><a href="https://wiki.ross-tech.com/wiki/index.php/VW_Passat_%283B%29" target="_blank" rel="noopener">Megnyitás ↗</a></div><span class="row-tag">DIAGNOSZTIKA</span></div>
  <div class="list-row"><div class="row-icon">DATA</div><div class="row-main"><strong>ADAC Gebrauchtwageninformation</strong><small>Passat generációk, karosszériaváltozatok és típusadatok.</small><a href="https://assets.adac.de/image/upload/Autodatenbank/GWInfo/gw0035-vw-passat-1996-2005-diesel-bericht.pdf" target="_blank" rel="noopener">PDF megnyitása ↗</a></div><span class="row-tag">ADAC</span></div>
  </div></div></section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 13</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<section class="page" id="page-nagyobd">
+ <div class="page-title"><div><div class="eyebrow">ANDROID ALKALMAZÁS / LETÖLTÉS</div><h1>NAGY <span style="color:#37e1ff">OBD</span></h1><p>Magyar nyelvű VW diagnosztika Androidra, Bluetooth ELM327 olvasóval. Élő adatok, hibakódok magyar magyarázattal és offline B5 / B5.5 adattár — közvetlenül a telefonodról.</p></div></div>
+ <div class="content-grid">
+  <div class="glass-panel content-panel"><h2>LETÖLTÉS</h2>
+   <a class="primary-btn obd-download-btn" id="obdDownloadBtn" href="https://github.com/nagyakosde/nagy-obd/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Letöltés Androidra (APK)</span></a>
+   <p class="obd-version-info" id="obdVersionInfo">Legújabb verzió keresése…</p>
+   <div class="obd-feature-list">
+    <div class="list-row"><div class="row-main"><strong>Élő adatok</strong><small>Fordulatszám, sebesség, hűtővíz-hőmérséklet, akkufeszültség és további mérőértékek valós időben.</small></div></div>
+    <div class="list-row"><div class="row-main"><strong>Hibakódok magyarul</strong><small>Kiolvasott hibakódok magyar magyarázattal; törlés csak mentés és külön megerősítés után.</small></div></div>
+    <div class="list-row"><div class="row-main"><strong>Offline B5 / B5.5 adattár</strong><small>Hibakódok, típushibák és mérőcsoportok internet nélkül is elérhetők az alkalmazásban.</small></div></div>
+    <div class="list-row"><div class="row-main"><strong>Automatikus motorvezérlő-felismerés</strong><small>Csatlakozáskor az alkalmazás felismeri a motorvezérlőt és a támogatott adatokat.</small></div></div>
+   </div>
+   <div class="btn-row"><a class="ghost-btn" href="https://github.com/nagyakosde/nagy-obd/releases" target="_blank" rel="noopener" style="text-decoration:none">ÖSSZES VERZIÓ A GITHUBON ↗</a><button class="ghost-btn" data-go="diagnostics">HIBAKÓD-KERESŐ</button></div>
+  </div>
+  <div class="glass-panel content-panel"><h2>RENDSZERIGÉNY</h2>
+   <div class="list">
+    <div class="list-row"><div class="row-main"><strong>Android telefon</strong><small>Az alkalmazás Androidra készült, APK fájlként telepíthető.</small></div></div>
+    <div class="list-row"><div class="row-main"><strong>Bluetooth ELM327 OBD2 olvasó</strong><small>Az autó OBD csatlakozójába dugható, Bluetooth-os olvasó szükséges.</small></div></div>
+    <div class="list-row"><div class="row-main"><strong>iOS nem támogatott</strong><small>iPhone-ra jelenleg nincs kiadás.</small></div></div>
+   </div>
+   <div class="notice">Fejlesztés alatt álló alkalmazás — használat saját felelősségre. A hibakód önmagában nem jelent biztos alkatrészhibát; törlés előtt az alkalmazás mentést kér és külön megerősítést vár.</div>
+  </div>
+ </div>
+ <div class="glass-panel content-panel" style="margin-top:14px"><h2>TELEPÍTÉS LÉPÉSRŐL LÉPÉSRE</h2>
+  <ol class="obd-steps">
+   <li><span><b>Töltsd le az APK-t</b> a fenti „Letöltés Androidra (APK)” gombbal. A gomb mindig a legújabb publikált verziót adja.</span></li>
+   <li><span><b>Nyisd meg a letöltött fájlt</b> a telefon Letöltések mappájából vagy a letöltési értesítésből.</span></li>
+   <li><span><b>Engedélyezd az ismeretlen alkalmazások telepítését</b>, ha a telefon kérdezi: Beállítások → Alkalmazások → Ismeretlen alkalmazások telepítése, és engedélyezd a böngésződnek vagy a fájlkezelődnek.</span></li>
+   <li><span><b>Play Protect figyelmeztetésnél</b> koppints a „További részletek” → „Telepítés mindenképpen” lehetőségre. Ez azért jelenik meg, mert az alkalmazás nem a Play Áruházból érkezik.</span></li>
+   <li><span><b>Párosítsd a Bluetooth olvasót</b> a telefon Bluetooth-beállításaiban (jellemzően „OBDII” néven jelenik meg), az olvasót az autó OBD csatlakozójába dugva.</span></li>
+   <li><span><b>Add rá a gyújtást</b>, indítsd el a Nagy OBD-t, válaszd ki az olvasót, és csatlakozz. Élő adat és hibakód csak sikeres csatlakozás után érhető el.</span></li>
+  </ol>
+ </div>
+</section>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 14</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 <div class="legal-note">A PASSAT NEXUS független, rajongói tudástár: <strong>nem hivatalos Volkswagen-oldal</strong>, a Volkswagen AG-val nem áll kapcsolatban. A Volkswagen és a Passat a Volkswagen AG védjegyei. A műszaki adatok tájékoztató jellegűek; javítás előtt mindig a járműhöz tartozó gyári dokumentáció az irányadó. A katalógusban szereplő kupon reklám. <button class="legal-link" type="button" data-go="sources">Adatkezelési tájékoztató</button></div>
 </main></div>
 <div class="pwa-bar" id="pwaBar" hidden><span id="pwaBarText"></span><span style="display:flex;gap:8px;flex:none"><button class="primary-btn" type="button" id="pwaBarAction">Telepítés</button><button class="ghost-btn" type="button" id="pwaBarClose" aria-label="Bezárás">×</button></span></div>
@@ -410,11 +462,11 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icon=(txt)=>`<span class="row-icon">${txt}</span>`;
 const normText=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const matchNorm=(hay,q)=>{const n=normText(q);return !n||normText(hay).includes(n);};
-const PAGE_SLUGS={home:'kezdolap',explorer:'interaktiv-auto',engine:'motor',chassis:'futomu-fek',electrics:'elektromos',catalog:'katalogus',diagnostics:'diagnosztika',fluids:'folyadekok',generations:'generaciok',service:'szerviz',profile:'jarmuprofil',sources:'forrasok',turbo:'turbo',body:'karosszeria'};
+const PAGE_SLUGS={home:'kezdolap',explorer:'interaktiv-auto',engine:'motor',chassis:'futomu-fek',electrics:'elektromos',catalog:'katalogus',diagnostics:'diagnosztika',fluids:'folyadekok',generations:'generaciok',service:'szerviz',profile:'jarmuprofil',sources:'forrasok',turbo:'turbo',body:'karosszeria',nagyobd:'nagy-obd'};
 const SLUG_PAGES={};Object.entries(PAGE_SLUGS).forEach(([k,v])=>{SLUG_PAGES[v]=k;SLUG_PAGES[k]=k;});
 let currentPage='home';
 const partData={motor:{title:'Motor és vezérlés',text:'A motorváltozat pontos azonosítása nélkülözhetetlen. A vezérlés, tömítések, szűrők, befecskendezés és érzékelők cikkszáma motorkód és gyártási dátum szerint eltérhet.',rows:['Hengerfej és szelepfedél','Vezérműtengely és vezérműhajtás','Olajszivattyú, olajteknő és kenési rendszer','Hűtőrendszer, termosztát és vízpumpa'],tag:'MOTORKÓD SZÜKSÉGES'},turbo:{title:'Turbó és töltőlevegő',text:'A turbófeltöltő és a töltőnyomás-szabályozás motorváltozatonként eltér. A hibakeresésnél a vákuumrendszer, N75, aktuátor, csövek és érzékelők együttes ellenőrzése szükséges.',rows:['Turbófeltöltő és aktuátor','Vákuumcsövek és visszacsapó szelepek','N75 töltőnyomás-szabályzó','Intercooler és töltőlevegő-csövek'],tag:'MOTORVÁLTOZAT FÜGGŐ'},valto:{title:'Kuplung és sebességváltó',text:'A kuplung, lendkerék, féltengely és váltó alkatrészeit a váltókód, a motorkód és az elsőkerék-/4Motion hajtás alapján kell kiválasztani.',rows:['Kuplungszerkezet és tárcsa','Lendkerék – kivitel ellenőrzendő','Váltóház és kapcsolószerkezet','Féltengelyek és csuklók'],tag:'VÁLTÓKÓD SZÜKSÉGES'},felfuggesztes:{title:'Futómű és felfüggesztés',text:'A többlengőkaros futómű alkatrészei oldal, tengelyterhelés és PR-kód alapján választhatók ki.',rows:['Felső és alsó lengőkarok','Gömbfejek és szilentblokkok','Rugó és lengéscsillapító','Kerékcsapágy és csonkállvány'],tag:'PR-KÓD / TENGELYTERHELÉS'},fek:{title:'Fékrendszer és ABS',text:'A féktárcsa, betét, nyereg és ABS-elemek kivitele a PR-kód, tárcsaátmérő és felszereltség függvénye.',rows:['Első és hátsó féktárcsák','Fékbetétek és féknyergek','ABS/ESP jeladók és vezérlő','Fékcsövek és kézifék'],tag:'FÉK-PR-KÓD SZÜKSÉGES'},elektromos:{title:'Elektromos rendszer',text:'A vezérlőegység, kábelköteg, érzékelők és komfortelektronika pontos változata diagnosztikai azonosító szerint ellenőrizendő.',rows:['Motorvezérlő és jeladók','ABS/ESP és légzsák vezérlők','Komfortmodul és központi zár','Műszeregység és immobilizer'],tag:'VEZÉRLŐAZONOSÍTÓ SZÜKSÉGES'},karosszeria:{title:'Karosszéria és belső tér',text:'A Sedan és Variant karosszériaelemei eltérhetnek. Az ajtó, zár, ablakemelő és csomagtérajtó alkatrészét karosszériatípus szerint válaszd ki.',rows:['Lökhárítók, sárvédők és motorháztető','Ajtózárak és kilincsek','Ablakemelő szerkezetek','Variant csomagtérajtó és zárszerkezet'],tag:'KAROSSZÉRIA TÍPUS SZERINT'}};
-function go(page,opts={}){if(!document.getElementById('page-'+page))page='home';currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav-btn').forEach(b=>{const on=b.dataset.page===page;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$$('.bottom-nav-btn[data-bottom-page]').forEach(b=>{const on=b.dataset.bottomPage===page;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('#sidebar').classList.remove('open');const slug=PAGE_SLUGS[page]||page;if(!opts.fromHash&&location.hash!=='#'+slug){try{history.pushState({page},'', '#'+slug);}catch(e){location.hash=slug;}}if(!opts.keepScroll)window.scrollTo({top:0,behavior:opts.fromHash?'auto':'smooth'});if(page==='profile')loadProfile();if(page==='fluids'&&typeof renderFluids==='function')renderFluids();if(page==='service'&&typeof renderService==='function')renderService();document.title=(page==='home'?'PASSAT NEXUS · B5 / B5.5 műszaki központ':({explorer:'Interaktív jármű',engine:'Motor és vezérlés',chassis:'Futómű és fékrendszer',electrics:'Elektromos rendszer',catalog:'Alkatrészkatalógus',diagnostics:'Diagnosztika és hibakódok',fluids:'Folyadékok és műszaki adatok',generations:'B5 és B5.5 generációk',service:'Karbantartás és szerviznapló',profile:'Járműprofil',sources:'Gyári források',turbo:'Turbó és töltőlevegő',body:'Karosszéria és belső tér'}[page]||'PASSAT NEXUS')+' · PASSAT NEXUS');}
+function go(page,opts={}){if(!document.getElementById('page-'+page))page='home';currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('.nav-btn').forEach(b=>{const on=b.dataset.page===page;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$$('.bottom-nav-btn[data-bottom-page]').forEach(b=>{const on=b.dataset.bottomPage===page;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('#sidebar').classList.remove('open');const slug=PAGE_SLUGS[page]||page;if(!opts.fromHash&&location.hash!=='#'+slug){try{history.pushState({page},'', '#'+slug);}catch(e){location.hash=slug;}}if(!opts.keepScroll)window.scrollTo({top:0,behavior:opts.fromHash?'auto':'smooth'});if(page==='profile')loadProfile();if(page==='fluids'&&typeof renderFluids==='function')renderFluids();if(page==='service'&&typeof renderService==='function')renderService();if(page==='nagyobd'&&typeof loadNagyObdRelease==='function')loadNagyObdRelease();document.title=(page==='home'?'PASSAT NEXUS · B5 / B5.5 műszaki központ':({explorer:'Interaktív jármű',engine:'Motor és vezérlés',chassis:'Futómű és fékrendszer',electrics:'Elektromos rendszer',catalog:'Alkatrészkatalógus',diagnostics:'Diagnosztika és hibakódok',fluids:'Folyadékok és műszaki adatok',generations:'B5 és B5.5 generációk',service:'Karbantartás és szerviznapló',profile:'Járműprofil',sources:'Gyári források',turbo:'Turbó és töltőlevegő',body:'Karosszéria és belső tér',nagyobd:'Nagy OBD alkalmazás'}[page]||'PASSAT NEXUS')+' · PASSAT NEXUS');}
 function pageFromHash(){const h=decodeURIComponent((location.hash||'').replace(/^#/,'')).toLowerCase();return SLUG_PAGES[h]||null;}
 window.addEventListener('hashchange',()=>{const pg=pageFromHash();if(pg&&pg!==currentPage)go(pg,{fromHash:true});else if(!pg&&currentPage!=='home')go('home',{fromHash:true});});
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');
@@ -1292,5 +1344,26 @@ renderFluids();
 if('serviceWorker'in navigator){window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');
   reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller&&window.__nexusShowUpdate)window.__nexusShowUpdate();});});
  }catch(e){}});}
+
+let __obdReleaseLoaded=false;
+async function loadNagyObdRelease(){
+ if(__obdReleaseLoaded)return;__obdReleaseLoaded=true;
+ const btn=document.getElementById('obdDownloadBtn'),info=document.getElementById('obdVersionInfo');
+ if(!btn||!info)return;
+ try{
+  const res=await fetch('https://api.github.com/repos/nagyakosde/nagy-obd/releases/latest',{headers:{'Accept':'application/vnd.github+json'}});
+  if(!res.ok)throw new Error('api '+res.status);
+  const rel=await res.json();
+  const apk=(rel.assets||[]).find(a=>/\.apk$/i.test(a.name||''));
+  if(!apk||!apk.browser_download_url)throw new Error('no apk asset');
+  btn.href=apk.browser_download_url;
+  const mb=(apk.size/1048576).toFixed(1).replace('.',',');
+  const date=rel.published_at?new Date(rel.published_at).toLocaleDateString('hu-HU'):'';
+  info.textContent='Legújabb verzió: '+(rel.tag_name||rel.name||'')+' · '+mb+' MB'+(date?' · '+date:'');
+ }catch(e){
+  btn.href='https://github.com/nagyakosde/nagy-obd/releases';
+  info.textContent='A legújabb verziót a GitHub kiadások oldalán találod — a gomb oda visz.';
+ }
+}
 </script>
 </body></html>
