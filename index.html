@@ -201,6 +201,40 @@
 .pwa-bar{position:fixed;left:14px;right:14px;bottom:86px;z-index:90;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #1c6b96;border-radius:14px;background:rgba(6,23,37,.96);box-shadow:0 16px 40px #000b;font-size:13px}
 .pwa-bar[hidden]{display:none}
 @media(min-width:761px){.pwa-bar{left:auto;right:22px;bottom:22px;max-width:420px}}
+
+/* Interaktív jármű – illusztráció alapján */
+.view-switch{display:flex;gap:6px;padding:6px;border:1px solid #17435d;border-radius:16px;background:rgba(6,21,34,.8);margin:14px 0}
+.view-switch button{flex:1;border:0;border-radius:11px;padding:12px 8px;background:transparent;color:#9fc6dc;font:800 15px Inter,sans-serif;cursor:pointer}
+.view-switch button.active{background:linear-gradient(120deg,#19b8f2,#0788c9);color:#fff;box-shadow:0 6px 18px #009dff44}
+.xray-stage{position:relative;border:1px solid #17435d;border-radius:18px;overflow:auto;background:#040a14}
+.xray-inner{position:relative;min-width:100%;transition:transform .35s ease;transform-origin:center}
+.xray-stage.zoomed .xray-inner{transform:scale(1.7)}
+.xray-inner img{display:block;width:100%;height:auto}
+.hotspot{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #bdeaff;background:radial-gradient(circle,#e8fbff 0 22%,#19b8f2 34%,rgba(0,174,255,.25) 70%);cursor:pointer;padding:0;z-index:3}
+.hotspot .hs-label{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);white-space:nowrap;padding:4px 9px;border:1px solid #2b7ba8;border-radius:8px;background:rgba(5,20,34,.92);color:#dff4ff;font:700 11px Inter,sans-serif;pointer-events:none}
+.hotspot.label-below .hs-label{bottom:auto;top:calc(100% + 7px)}
+.hotspot.label-left .hs-label{left:auto;right:calc(100% + 7px);bottom:auto;top:50%;transform:translateY(-50%)}
+.hotspot.selected{border-color:#fff;box-shadow:0 0 0 4px #00aeff55,0 0 22px #00aeff}
+.hotspot.selected::after{content:'';position:absolute;inset:-13px;border:2px solid #37e1ff;border-radius:50%;animation:hsPulse 1.6s ease-out infinite}
+@keyframes hsPulse{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.25);opacity:0}}
+.hotspot.selected .hs-label{background:linear-gradient(120deg,#19b8f2,#0788c9);color:#fff;border-color:#7fdcff}
+.hotspot.dim{opacity:.14;pointer-events:none}
+@media(max-width:760px){.hotspot{width:22px;height:22px}.hotspot .hs-label{font-size:10px;padding:3px 7px}}
+.layer-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.layer-chips button{border:1px solid #24536d;border-radius:12px;padding:10px 16px;background:rgba(6,21,34,.8);color:#c7e4f2;font:700 14px Inter,sans-serif;cursor:pointer}
+.layer-chips button.active{background:linear-gradient(120deg,#19b8f2,#0788c9);color:#fff;border-color:#37e1ff}
+.zone-detail{border:1px solid #1c5a80;border-radius:18px;padding:18px;background:linear-gradient(160deg,#0a2132,#061522);margin-top:14px}
+.zone-detail h2{margin:2px 0 4px;font:800 28px 'Barlow Condensed',sans-serif;letter-spacing:.03em}
+.zone-detail .zone-sub{color:#7fdcff;font-size:13px;margin-bottom:10px}
+.zone-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.zone-actions button{padding:14px;border-radius:13px;font:800 15px Inter,sans-serif;cursor:pointer}
+.zone-actions .primary-btn{border:0}
+.zone-actions .ghost-btn{border:1px solid #2b7ba8;background:transparent;color:#dff4ff}
+@media(max-width:520px){.zone-actions{grid-template-columns:1fr}}
+.zone-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.zone-list button{text-align:left;border:1px solid #24536d;border-radius:11px;padding:10px 12px;background:rgba(6,21,34,.8);color:#dff4ff;font:700 13px Inter,sans-serif;cursor:pointer}
+.zone-list button.active{border-color:#37e1ff;background:#0d2c44}
+.explorer-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
@@ -229,7 +263,7 @@
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 12<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 13<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
@@ -252,8 +286,7 @@
  </div>
  <div class="dashboard-grid">
   <div class="glass-panel"><div class="panel-head"><div class="panel-icon">◇</div><div><h3>INTERAKTÍV AUTÓ</h3><p>Válaszd ki a részegységet a modellen</p></div></div>
-   <div class="vehicle-diagram vehicle-illustration"><img class="wireframe-image" loading="lazy" decoding="async" src="./wireframe-car.webp" alt="Passat 3BG szemléltető műszaki ábra">
-    <button class="vehicle-hotspot" data-part="motor" style="left:25%;top:55%" aria-label="Motor"></button><button class="vehicle-hotspot" data-part="turbo" style="left:32%;top:41%" aria-label="Turbó"></button><button class="vehicle-hotspot" data-part="valto" style="left:45%;top:63%" aria-label="Váltó"></button><button class="vehicle-hotspot" data-part="felfuggesztes" style="left:51%;top:78%" aria-label="Felfüggesztés"></button><button class="vehicle-hotspot" data-part="fek" style="left:91%;top:68%" aria-label="Fék"></button><button class="vehicle-hotspot" data-part="elektromos" style="left:72%;top:29%" aria-label="Elektromos rendszer"></button><button class="vehicle-hotspot" data-part="karosszeria" style="left:76%;top:55%" aria-label="Karosszéria"></button><div class="diagram-caption">INTERAKTÍV ZÓNÁK · SZEMLÉLTETŐ MŰSZAKI NÉZET</div></div>
+   <div class="vehicle-diagram vehicle-illustration"><div class="xray-inner"><img src="./xray-side.svg" alt="Passat 3BG Variant röntgen-nézet oldalról" loading="lazy" decoding="async"><button class="hotspot" data-part="motor" style="left:82%;top:53.6%" aria-label="Motor"><span class="hs-label">Motor</span></button><button class="hotspot" data-part="turbo" style="left:82.5%;top:47.8%" aria-label="Turbó"><span class="hs-label">Turbó</span></button><button class="hotspot" data-part="valto" style="left:64%;top:61.9%" aria-label="Váltó"><span class="hs-label">Váltó</span></button><button class="hotspot" data-part="felfuggesztes" style="left:26%;top:46.9%" aria-label="Futómű"><span class="hs-label">Futómű</span></button><button class="hotspot" data-part="fek" style="left:77.5%;top:70.3%" aria-label="Fék"><span class="hs-label">Fék</span></button><button class="hotspot" data-part="elektromos" style="left:63%;top:43.6%" aria-label="Elektromos"><span class="hs-label">Elektromos</span></button><button class="hotspot" data-part="karosszeria" style="left:52%;top:48.6%" aria-label="Karosszéria"><span class="hs-label">Karosszéria</span></button></div><div class="diagram-caption">INTERAKTÍV ZÓNÁK · RÖNTGEN-NÉZET</div></div>
   </div>
   <div class="glass-panel"><div class="panel-head"><div class="panel-icon">◉</div><div><h3>GYORS INFORMÁCIÓK</h3><p>Az aktuális járműprofil alapján</p></div></div><div class="spec-content" id="quickSpecs"><div class="spec-placeholder"><strong>Még nincs beállított járműprofil</strong>Válaszd ki az évjáratot, karosszériát, motorkódot és hajtást, hogy az oldal a megfelelő Passat-változat adatait mutassa.<div class="btn-row"><button class="primary-btn" data-go="profile">PROFIL BEÁLLÍTÁSA</button></div></div></div></div>
  </div>
@@ -267,11 +300,32 @@
  </div>
 </section>
 <section class="page" id="page-explorer">
- <div class="page-title"><div><div class="eyebrow">NEXUS / INTERAKTÍV</div><h1>INTERAKTÍV JÁRMŰ</h1><p>Koppints a Passat 3BG egy-egy kiemelt területére a műszaki részletekért.</p></div><span class="row-tag">2D INTERAKTÍV NÉZET</span></div>
- <div class="content-grid"><div class="glass-panel"><div class="panel-head"><div class="panel-icon">◇</div><div><h3>PASSAT 3BG · RÉSZEGYSÉGEK</h3><p>A megjelölt zónák kiválaszthatók</p></div></div><div class="vehicle-diagram vehicle-illustration" style="min-height:300px"><img class="wireframe-image" loading="lazy" decoding="async" src="./wireframe-car.webp" alt="Passat 3BG szemléltető műszaki ábra">
-    <button class="vehicle-hotspot" data-part="motor" style="left:25%;top:55%" aria-label="Motor"></button><button class="vehicle-hotspot" data-part="turbo" style="left:32%;top:41%" aria-label="Turbó"></button><button class="vehicle-hotspot" data-part="valto" style="left:45%;top:63%" aria-label="Váltó"></button><button class="vehicle-hotspot" data-part="felfuggesztes" style="left:51%;top:78%" aria-label="Felfüggesztés"></button><button class="vehicle-hotspot" data-part="fek" style="left:91%;top:68%" aria-label="Fék"></button><button class="vehicle-hotspot" data-part="elektromos" style="left:72%;top:29%" aria-label="Elektromos rendszer"></button><button class="vehicle-hotspot" data-part="karosszeria" style="left:76%;top:55%" aria-label="Karosszéria"></button></div></div>
- <div class="glass-panel content-panel" id="partDetail"><div class="eyebrow">RÉSZEGYSÉG ADATLAP</div><h2>Válassz egy zónát</h2><p class="muted small">A modellre koppintva megjelenik a kiválasztott rész ismertetője, a fontos azonosítási szempontok és a kapcsolódó műszaki modul.</p></div></div>
- <div class="notice">A járműmodell interaktív, szemléltető 2D ábra, nem gyári CAD-adat vagy hiteles robbantott rajz. A gyári rajzokhoz a Volkswagen erWin és az alkatrészkatalógus szolgál hivatkozásként.</div>
+ <div class="page-title"><div><div class="eyebrow">NEXUS / INTERAKTÍV</div><h1>INTERAKTÍV <span style="color:#37e1ff">JÁRMŰ</span></h1><p id="explorerBodyLabel">Passat 3BG · Variant</p></div><span class="row-tag">RÖNTGEN-NÉZET</span></div>
+ <div class="view-switch" role="tablist" aria-label="Nézetválasztó">
+  <button type="button" role="tab" data-view="side" class="active" aria-selected="true">Oldal</button>
+  <button type="button" role="tab" data-view="front" aria-selected="false">Elöl</button>
+  <button type="button" role="tab" data-view="bay" aria-selected="false">Motortér</button>
+ </div>
+ <div class="xray-stage" id="xrayStage">
+  <div class="xray-inner" id="xrayInner">
+   <img id="xrayImg" src="./xray-side.svg" alt="Passat 3BG Variant röntgen-nézet oldalról, a részegységek elhelyezkedésével">
+   <div id="xrayHotspots"></div>
+  </div>
+ </div>
+ <div class="explorer-tools">
+  <button class="ghost-btn" type="button" id="xrayZoom" aria-pressed="false">Nagyítás</button>
+  <button class="ghost-btn" type="button" id="zoneListToggle" aria-expanded="false">Zónák listája</button>
+ </div>
+ <div class="zone-list" id="zoneList" hidden></div>
+ <div class="layer-chips" id="layerChips" role="group" aria-label="Rétegszűrő">
+  <button type="button" data-layer="all" class="active">Összes</button>
+  <button type="button" data-layer="motor">Motor</button>
+  <button type="button" data-layer="futomu">Futómű</button>
+  <button type="button" data-layer="elektromos">Elektromos</button>
+  <button type="button" data-layer="karosszeria">Karosszéria</button>
+ </div>
+ <div class="zone-detail" id="zoneDetail" aria-live="polite"></div>
+ <div class="notice">Az ábrák szemléltető röntgen-illusztrációk, nem gyári CAD-adatok vagy hiteles robbantott rajzok. A pontok a részegységek közelítő helyét jelölik; az oldalsó ábra Variant kivitelt mutat. Gyári rajzokhoz a Volkswagen erWin és az alkatrészkatalógus szolgál hivatkozásként.</div>
 </section>
 <section class="page" id="page-engine"><div class="page-title"><div><div class="eyebrow">MOTOR / VEZÉRLÉS</div><h1>MOTOR ÉS VEZÉRLÉS</h1><p>Motorcsaládok, turbófeltöltés, vezérlés és kapcsolódó rendszerek.</p></div></div><div class="content-grid"><div class="glass-panel content-panel"><h2>FŐ RENDSZEREK</h2><div class="list" id="engineList"></div></div><div class="glass-panel content-panel"><h2>MOTORAZONOSÍTÁS</h2><p class="muted small">A motorkód döntő fontosságú az alkatrészek, műszaki értékek és javítási eljárások kiválasztásánál.</p><div class="info-box">Példák a 3BG-ben előforduló motorcsaládokra: 1.9 TDI, 2.5 V6 TDI, benzines 1.6 / 1.8T / 2.0 / V5 / V6 / W8 kivitelek. A pontos választék évjárat és piac szerint változik.</div><button class="primary-btn" data-go="profile">MOTORKÓD BEÁLLÍTÁSA</button></div></div></section>
 <section class="page" id="page-chassis"><div class="page-title"><div><div class="eyebrow">FUTÓMŰ / FÉK</div><h1>FUTÓMŰ ÉS FÉKRENDSZER</h1><p>Futómű-alkatrészek, fékek, ABS/ESP és 4Motion hajtás.</p></div></div><div class="glass-panel content-panel"><div class="list" id="chassisList"></div><div class="notice">Fék- és futóműalkatrész rendelés előtt ellenőrizd a tengelyterhelést, PR-kódot, féktárcsa-méretet, oldaliságot és a hajtásváltozatot.</div></div></section>
@@ -339,7 +393,7 @@
  <div class="list-row"><div class="row-icon">VCDS</div><div class="row-main"><strong>Ross-Tech Wiki – VW Passat 3B</strong><small>VAG diagnosztikai vezérlők, hibakódok és VCDS tudásanyag.</small><a href="https://wiki.ross-tech.com/wiki/index.php/VW_Passat_%283B%29" target="_blank" rel="noopener">Megnyitás ↗</a></div><span class="row-tag">DIAGNOSZTIKA</span></div>
  <div class="list-row"><div class="row-icon">DATA</div><div class="row-main"><strong>ADAC Gebrauchtwageninformation</strong><small>Passat generációk, karosszériaváltozatok és típusadatok.</small><a href="https://assets.adac.de/image/upload/Autodatenbank/GWInfo/gw0035-vw-passat-1996-2005-diesel-bericht.pdf" target="_blank" rel="noopener">PDF megnyitása ↗</a></div><span class="row-tag">ADAC</span></div>
  </div></div></section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 12</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 13</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 <div class="legal-note">A PASSAT NEXUS független, rajongói tudástár: <strong>nem hivatalos Volkswagen-oldal</strong>, a Volkswagen AG-val nem áll kapcsolatban. A Volkswagen és a Passat a Volkswagen AG védjegyei. A műszaki adatok tájékoztató jellegűek; javítás előtt mindig a járműhöz tartozó gyári dokumentáció az irányadó. A katalógusban szereplő kupon reklám. <button class="legal-link" type="button" data-go="sources">Adatkezelési tájékoztató</button></div>
 </main></div>
 <div class="pwa-bar" id="pwaBar" hidden><span id="pwaBarText"></span><span style="display:flex;gap:8px;flex:none"><button class="primary-btn" type="button" id="pwaBarAction">Telepítés</button><button class="ghost-btn" type="button" id="pwaBarClose" aria-label="Bezárás">×</button></span></div>
@@ -367,7 +421,19 @@ $$('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)))
 function toggleBody(body){const hero=$('#hero');hero.classList.toggle('sedan-mode',body==='sedan');$('#variantBtn').classList.toggle('active',body==='variant');$('#sedanBtn').classList.toggle('active',body==='sedan');}
 $('#variantBtn').onclick=()=>toggleBody('variant');$('#sedanBtn').onclick=()=>toggleBody('sedan');
 function showPart(key){const p=partData[key];if(!p)return;$('#drawerTitle').textContent=p.title;$('#drawerText').textContent=p.text;$('#drawerBody').innerHTML='<div class="eyebrow">KAPCSOLÓDÓ EGYSÉGEK</div><div class="list" style="margin-top:10px">'+p.rows.map((r,i)=>`<div class="list-row"><span class="row-icon">0${i+1}</span><div class="row-main"><strong>${r}</strong><small>Illesztés: VIN / motorkód / PR-kód szerint ellenőrizendő.</small></div></div>`).join('')+'</div><div class="info-box">'+p.tag+' · Gyári OE-cikkszámot csak azonosított jármű alapján szabad megadni.</div>';$('#drawerBackdrop').classList.add('open');}
-$$('.hotspot, .vehicle-hotspot').forEach(h=>h.addEventListener('click',()=>showPart(h.dataset.part)));$('#drawerClose').onclick=()=>$('#drawerBackdrop').classList.remove('open');$('#drawerBackdrop').addEventListener('click',e=>{if(e.target.id==='drawerBackdrop')e.currentTarget.classList.remove('open')});
+Object.assign(partData,{
+ kipufogo:{title:'Kipufogórendszer',text:'A kipufogó a motor alól indul, katalizátoron és hangtompítókon át a hátsó lökhárítónál lép ki. Szivárgás, törött felfüggesztés és belső korrózió a leggyakoribb hiba.',rows:['Leömlő és katalizátor','Középső hangtompító','Hátsó hangtompító és végcső','Felfüggesztő gumik és bilincsek'],tag:'MOTORKÓD SZERINT'},
+ uzemanyag:{title:'Üzemanyagrendszer',text:'A tank a hátsó ülés alatt található, benne az üzemanyag-szivattyúval és szintjeladóval. PD TDI-nél a tandemszivattyú, adagolós TDI-nél az elosztóadagoló látja el a befecskendezést.',rows:['Üzemanyagtank és szivattyú','Üzemanyagszűrő','Tandemszivattyú / adagoló','Szintjeladó és csővezetékek'],tag:'MOTORVÁLTOZAT FÜGGŐ'},
+ huto:{title:'Hűtőrendszer',text:'A hűtő a motor előtt, a lökhárító mögött ül, elektromos ventilátorokkal. A termosztát, vízpumpa és kiegyenlítőtartály a motor oldalán található.',rows:['Hűtő és ventilátorok','Termosztát és vízpumpa','Kiegyenlítőtartály (G62 jeladóval)','Hűtőcsövek és bilincsek'],tag:'MOTORKÓD SZERINT'},
+ klima:{title:'Klímarendszer',text:'A klímakompresszort a motor hajtja szíjjal, a kondenzátor a hűtő előtt ül. A töltet mennyisége gyártási időtől és kompresszortípustól függ.',rows:['Klímakompresszor','Kondenzátor és szárítószűrő','Expanziós szelep és párologtató','Nyomáskapcsoló és csövek'],tag:'TÖLTET: CÍMKE SZERINT'},
+ kormany:{title:'Kormányzás',text:'Fogasléc-kormányzás hidraulikus rásegítéssel; a szervoszivattyút a motor hajtja. A kormányoszlopon található a légzsák és a multifunkciós kapcsolók.',rows:['Kormánymű (fogasléc)','Szervoszivattyú és tartály','Kormányoszlop és kapcsolók','Összekötő rudak és gömbfejek'],tag:'KORMÁNYOLDAL SZERINT'},
+ vilagitas:{title:'Világítás',text:'A B5.5 fényszórója halogén H7/H7 vagy xenon kivitelű lehet; a ködlámpa külön egység a lökhárítóban. A magasságállítás elektromos vagy automatikus.',rows:['Fényszórók (H7/H7 vagy xenon)','Ködlámpák','Hátsó lámpák','Magasságállító motorok'],tag:'OPTIKA SZERINT'},
+ akku:{title:'Akkumulátor és indítás',text:'Az akkumulátor a motortér hátsó részében, a szélvédő alatt ül. Az önindító a váltóházon, a generátor a motor elején található.',rows:['Akkumulátor és saruk','Önindító','Generátor és szabadonfutó','Testkábelek és biztosítékok'],tag:'MOTORKÓD SZERINT'},
+ generator:{title:'Generátor és töltés',text:'A generátort a hosszbordás szíj hajtja; a töltésfeszültség és a szabadonfutó szíjtárcsa állapota diagnosztikával és méréssel ellenőrizhető.',rows:['Generátor','Szabadonfutó szíjtárcsa','Feszültségszabályzó','Hosszbordás szíj és feszítő'],tag:'MOTORKÓD SZERINT'},
+ szivo:{title:'Szívórendszer és légszűrő',text:'A légszűrőházból a légtömegmérőn (MAF) át jut a levegő a turbóba, majd az intercooleren keresztül a szívósorba.',rows:['Légszűrőház és szűrőbetét','Légtömegmérő (MAF)','Intercooler és csövek','Szívósor és EGR-szelep'],tag:'MOTORKÓD SZERINT'},
+ kerek:{title:'Kerekek és gumiabroncsok',text:'A felni mérete, ET-száma és a gumi mérete a PR-kódtól és felszereltségtől függ; a kerékcsavarok meghúzási nyomatéka gyári előírás szerinti.',rows:['Felnik és gumiabroncsok','Kerékcsapágyak','Kerékcsavarok','Pótkerék és emelő'],tag:'PR-KÓD SZERINT'}
+});
+$$('.hotspot[data-part], .vehicle-hotspot').forEach(h=>h.addEventListener('click',()=>showPart(h.dataset.part)));$('#drawerClose').onclick=()=>$('#drawerBackdrop').classList.remove('open');$('#drawerBackdrop').addEventListener('click',e=>{if(e.target.id==='drawerBackdrop')e.currentTarget.classList.remove('open')});
 function makeRow(title,desc,tag='RÉSZEGYSÉG',n='◇'){return `<div class="list-row">${icon(n)}<div class="row-main"><strong>${title}</strong><small>${desc}</small></div><span class="row-tag">${tag}</span></div>`}
 const engineItems=[['Motorvezérlés és mechanika','Hengerfej, szelepek, vezérműtengely, tömítések','MOTORKÓD','01'],['Vezérműhajtás','Szíj/lánc kivitel, görgők, feszítő és vízpumpa','MOTORKÓD','02'],['Befecskendező rendszer','Adagoló / PD / benzines befecskendezés – kivitel szerint','MOTORCSALÁD','03'],['Turbófeltöltés','Turbó, vákuumvezérlés, N75, intercooler','MOTORKÓD','04'],['Kenés és hűtés','Olajpumpa, olajhűtő, termosztát, hűtő és ventilátor','MOTORCSALÁD','05'],['Szívó- és kipufogórendszer','MAF, EGR, szívósor, katalizátor és kipufogó','MOTORCSALÁD','06']];$('#engineList').innerHTML=engineItems.map(x=>makeRow(...x)).join('');
 const chassisItems=[['Első futómű','Többlengőkaros futómű, karok, szilentek, gömbfejek','PR-KÓD','01'],['Hátsó futómű','Rugók, lengéscsillapítók, karok és kerékcsapágyak','KIVITEL','02'],['Első / hátsó fékek','Tárcsa, betét, féknyereg és féknyereg-tartó','FÉK-PR','03'],['ABS / ESP','Hidraulikaegység, vezérlő, kerékfordulatszám-jeladók','VEZÉRLŐ','04'],['4Motion hajtás','Kardántengely, differenciálmű és kapcsolódó elemek','4MOTION','05']];$('#chassisList').innerHTML=chassisItems.map(x=>makeRow(...x)).join('');
@@ -1056,6 +1122,148 @@ renderFluids();
   });
   form.addEventListener('submit',()=>setTimeout(check,0));
   check();
+})();
+
+
+/* Interaktív jármű: nézetek, rétegek, zónák (pontok képen ellenőrizve) */
+(function(){
+  const ZONES={
+   motor:{label:'Motor',title:'Motor és vezérlés',sub:'Hengerfej · vezérműhajtás · befecskendezés',layer:'motor',catalog:'Motorvezérlés',dtc:'',fluids:true,
+     text:'A motorváltozat pontos azonosítása nélkülözhetetlen: a vezérlés, tömítések, szűrők, befecskendezés és érzékelők cikkszáma motorkód és gyártási dátum szerint eltérhet.',
+     rows:['Hengerfej és szelepfedél','Vezérműtengely és vezérműhajtás','Olajszivattyú és kenési rendszer','Befecskendező rendszer (adagolós / PD / benzines)'],
+     views:{side:[82,53.6,'below'],front:[43.4,42.9,'above'],bay:[45.8,60,'below']}},
+   turbo:{label:'Turbó',title:'Turbó és töltőlevegő',sub:'N75 · vákuum · intercooler ellenőrzése',layer:'motor',catalog:'Turbófeltöltő',dtc:'P0299',fluids:false,
+     text:'A turbófeltöltő és a töltőnyomás-szabályozás motorváltozatonként eltér. Hibakeresésnél a vákuumrendszer, N75, aktuátor, csövek és érzékelők együttes ellenőrzése szükséges; a turbót hibakód alapján önmagában nem szabad cserélni.',
+     rows:['Turbófeltöltő és aktuátor','N75 töltőnyomás-szabályzó','Intercooler és töltőlevegő-csövek','Vákuumcsövek és visszacsapó szelepek'],
+     views:{side:[82.5,47.8,'above'],bay:[62.7,55,'above']}},
+   valto:{label:'Váltó',title:'Kuplung és sebességváltó',sub:'Kuplung · lendkerék · váltókód',layer:'motor',catalog:'Kuplung és váltó',dtc:'P0700',fluids:true,
+     text:'A kuplung, lendkerék, féltengely és váltó alkatrészeit a váltókód, a motorkód és az elsőkerék-/4Motion hajtás alapján kell kiválasztani.',
+     rows:['Kuplungszerkezet és tárcsa','Lendkerék – kivitel ellenőrzendő','Váltóház és kapcsolószerkezet','Féltengelyek és csuklók'],
+     views:{side:[64,61.9,'below']}},
+   kipufogo:{label:'Kipufogó',title:'Kipufogórendszer',sub:'Katalizátor · hangtompítók · felfüggesztés',layer:'motor',catalog:'',dtc:'P0420',fluids:false,
+     text:'A kipufogó a motor alól indul, katalizátoron és hangtompítókon át a hátsó lökhárítónál lép ki. Szivárgás, törött felfüggesztés és belső korrózió a leggyakoribb hiba.',
+     rows:['Leömlő és katalizátor','Középső és hátsó hangtompító','Felfüggesztő gumik és bilincsek','Lambda-szonda (benzines)'],
+     views:{side:[39.5,66.9,'below']}},
+   uzemanyag:{label:'Üzemanyag',title:'Üzemanyagrendszer',sub:'Tank · szivattyú · szűrő',layer:'motor',catalog:'Befecskendezés',dtc:'',fluids:true,
+     text:'A tank a hátsó ülés alatt található, benne az üzemanyag-szivattyúval és szintjeladóval. PD TDI-nél tandemszivattyú, adagolós TDI-nél elosztóadagoló látja el a befecskendezést.',
+     rows:['Üzemanyagtank és szivattyú','Üzemanyagszűrő','Tandemszivattyú / adagoló','Szintjeladó és csővezetékek'],
+     views:{side:[38,59.4,'above']}},
+   huto:{label:'Hűtőrendszer',title:'Hűtőrendszer',sub:'Hűtő · ventilátor · termosztát · vízpumpa',layer:'motor',catalog:'',dtc:'P0115',fluids:true,
+     text:'A hűtő a motor előtt, a lökhárító mögött ül, elektromos ventilátorokkal. A termosztát, vízpumpa és kiegyenlítőtartály a motor oldalán található; forró tartályt ne nyiss ki.',
+     rows:['Hűtő és ventilátorok','Termosztát és vízpumpa','Kiegyenlítőtartály és G62 jeladó','Hűtőcsövek és bilincsek'],
+     views:{side:[91,55,'below'],front:[50,68.8,'above'],bay:[50,25,'below']}},
+   klima:{label:'Klíma',title:'Klímarendszer',sub:'Kompresszor · kondenzátor · töltet',layer:'motor',catalog:'Klíma és fűtés',dtc:'',fluids:true,
+     text:'A klímakompresszort a motor hajtja szíjjal, a kondenzátor a hűtő előtt ül. A töltet mennyisége gyártási időtől és kompresszortípustól függ – a motortéri címke az irányadó.',
+     rows:['Klímakompresszor','Kondenzátor és szárítószűrő','Expanziós szelep és párologtató','Nyomáskapcsoló és csövek'],
+     views:{side:[85.5,61,'below'],front:[34.2,68.8,'below'],bay:[35.2,70,'below']}},
+   szivo:{label:'Szívórendszer',title:'Szívórendszer és légszűrő',sub:'Légszűrő · MAF · intercooler',layer:'motor',catalog:'',dtc:'P0101',fluids:false,
+     text:'A légszűrőházból a légtömegmérőn (MAF) át jut a levegő a turbóba, majd az intercooleren keresztül a szívósorba. Fals levegő és lerakódás módosíthatja a mért értékeket.',
+     rows:['Légszűrőház és szűrőbetét','Légtömegmérő (MAF)','Intercooler és csövek','Szívósor és EGR-szelep'],
+     views:{front:[72.4,44.1,'above'],bay:[80.6,72,'above']}},
+   futomu:{label:'Futómű',title:'Futómű és felfüggesztés',sub:'Lengőkarok · rugók · lengéscsillapítók',layer:'futomu',catalog:'Első futómű',dtc:'',fluids:false,
+     text:'A többlengőkaros futómű alkatrészei oldal, tengelyterhelés és PR-kód alapján választhatók ki. Kopogásnál a gömbfejek és szilentblokkok ellenőrzése az első lépés.',
+     rows:['Felső és alsó lengőkarok','Gömbfejek és szilentblokkok','Rugó és lengéscsillapító','Kerékcsapágy és csonkállvány'],
+     views:{side:[26,46.9,'above'],front:[15,58,'below']}},
+   fek:{label:'Fék',title:'Fékrendszer és ABS',sub:'Tárcsa · betét · ABS/ESP · fékfolyadék',layer:'futomu',catalog:'Fékrendszer',dtc:'',fluids:true,
+     text:'A féktárcsa, betét, nyereg és ABS-elemek kivitele a PR-kód, tárcsaátmérő és felszereltség függvénye. A fékfolyadékot rendszeresen cserélni kell.',
+     rows:['Első és hátsó féktárcsák','Fékbetétek és féknyergek','ABS/ESP jeladók és vezérlő','Fékcsövek és kézifék'],
+     views:{side:[77.5,70.3,'below'],front:[12,70,'below'],bay:[62.7,78,'below']}},
+   kerek:{label:'Kerék',title:'Kerekek és gumiabroncsok',sub:'Felni · gumi · kerékcsapágy',layer:'futomu',catalog:'',dtc:'',fluids:false,
+     text:'A felni mérete, ET-száma és a gumi mérete a PR-kódtól és felszereltségtől függ; a kerékcsavarok meghúzási nyomatéka gyári előírás szerinti.',
+     rows:['Felnik és gumiabroncsok','Kerékcsapágyak','Kerékcsavarok','Pótkerék és emelő'],
+     views:{side:[24,70.3,'below'],front:[87,86,'above']}},
+   kormany:{label:'Kormányzás',title:'Kormányzás',sub:'Fogasléc · szervoszivattyú · oszlop',layer:'futomu',catalog:'',dtc:'',fluids:true,
+     text:'Fogasléc-kormányzás hidraulikus rásegítéssel; a szervoszivattyút a motor hajtja. A kormányoszlopon található a légzsák és a kapcsolók – szerelés előtt az akkumulátort le kell kötni.',
+     rows:['Kormánymű (fogasléc)','Szervoszivattyú és tartály','Kormányoszlop és kapcsolók','Összekötő rudak és gömbfejek'],
+     views:{side:[58.5,40.3,'above'],front:[50,80.6,'below']}},
+   elektromos:{label:'Elektromos',title:'Elektromos rendszer',sub:'Vezérlők · komfortelektronika · kábelköteg',layer:'elektromos',catalog:'Elektromos rendszer',dtc:'',fluids:false,
+     text:'A vezérlőegység, kábelköteg, érzékelők és komfortelektronika pontos változata diagnosztikai azonosító szerint ellenőrizendő. A komfortmodul az utastérben, a szőnyeg alatt található.',
+     rows:['Motorvezérlő és jeladók','ABS/ESP és légzsák vezérlők','Komfortmodul és központi zár','Műszeregység és immobilizer'],
+     views:{side:[63,43.6,'above']}},
+   akku:{label:'Akkumulátor',title:'Akkumulátor és indítás',sub:'Akkumulátor · önindító · testkábelek',layer:'elektromos',catalog:'Elektromos rendszer',dtc:'P0562',fluids:false,
+     text:'Az akkumulátor a motortér hátsó részében, a szélvédő alatt ül. Indítási problémánál először a saruk, testkábelek és a töltés ellenőrzése szükséges.',
+     rows:['Akkumulátor és saruk','Önindító','Testkábelek és biztosítékok','Indításgátló (immobilizer)'],
+     views:{side:[72.5,48,'above'],front:[21.1,44.1,'above'],bay:[18.4,74,'below']}},
+   generator:{label:'Generátor',title:'Generátor és töltés',sub:'Generátor · szabadonfutó · szíj',layer:'elektromos',catalog:'Elektromos rendszer',dtc:'P0562',fluids:false,
+     text:'A generátort a hosszbordás szíj hajtja; a töltésfeszültség és a szabadonfutó szíjtárcsa állapota méréssel ellenőrizhető.',
+     rows:['Generátor','Szabadonfutó szíjtárcsa','Feszültségszabályzó','Hosszbordás szíj és feszítő'],
+     views:{bay:[34.2,45,'above']}},
+   vilagitas:{label:'Világítás',title:'Világítás',sub:'Fényszóró · ködlámpa · hátsó lámpa',layer:'elektromos',catalog:'Karosszéria – Sedan',dtc:'',fluids:false,
+     text:'A B5.5 fényszórója halogén H7/H7 vagy xenon kivitelű lehet; a ködlámpa külön egység a lökhárítóban. A magasságállítás elektromos vagy automatikus, kormányoldal szerint eltérő optikával.',
+     rows:['Fényszórók (H7/H7 vagy xenon)','Ködlámpák','Hátsó lámpák','Magasságállító motorok'],
+     views:{side:[89.5,52,'above'],front:[13.2,54.7,'above'],bay:[81,19,'below']}},
+   karosszeria:{label:'Karosszéria',title:'Karosszéria és belső tér',sub:'Ajtók · zárak · ablakemelők · kárpit',layer:'karosszeria',catalog:'Karosszéria – Variant',dtc:'',fluids:false,
+     text:'A Sedan és Variant karosszériaelemei eltérhetnek. Az ajtó, zár, ablakemelő és csomagtérajtó alkatrészét karosszériatípus és gyártási idő szerint válaszd ki.',
+     rows:['Lökhárítók, sárvédők, motorháztető','Ajtózárak és kilincsek','Ablakemelő szerkezetek','Variant csomagtérajtó és zár'],
+     views:{side:[52,48.6,'below']}}
+  };
+  const VIEW_IMG={side:['./xray-side.svg','Passat 3BG Variant röntgen-nézet oldalról, a részegységek elhelyezkedésével'],
+                  front:['./xray-front.svg','Passat 3BG röntgen-nézet elölről, motorral, hűtővel és fényszórókkal'],
+                  bay:['./xray-bay.svg','Passat 3BG motortér felülről: motor, turbó, akkumulátor, légszűrő és hűtőventilátorok']};
+  let view='side',layer='all',selected='turbo';
+  const img=$('#xrayImg'),hsBox=$('#xrayHotspots'),detail=$('#zoneDetail'),list=$('#zoneList');
+  if(!img||!hsBox||!detail)return;
+  function profileLine(){
+    let p={};try{p=JSON.parse(localStorage.getItem('p3bg-profile')||'{}')}catch(e){}
+    const parts=[p.profileGeneration,p.profileBody,p.profileYear,p.profileEngine?'Motorkód: '+p.profileEngine:'',p.profileGear?'Váltókód: '+p.profileGear:'',p.profilePR?'PR-kód: '+p.profilePR:''].filter(Boolean);
+    return parts.length?'<div class="info-box"><strong>Saját járműprofil:</strong> '+parts.join(' · ')+'</div>':'<div class="info-box">Még nincs mentett járműprofil – a pontos alkatrész-azonosításhoz add meg a motorkódot és PR-kódot a Járműprofil oldalon.</div>';
+  }
+  function renderDetail(){
+    const z=ZONES[selected];if(!z)return;
+    detail.innerHTML='<div class="eyebrow">KIVÁLASZTOTT ZÓNA</div><h2>'+z.title+'</h2><div class="zone-sub">'+z.sub+'</div>'
+      +'<p class="muted small">'+z.text+'</p>'
+      +'<div class="list" style="margin-top:10px">'+z.rows.map((r,i)=>'<div class="list-row"><span class="row-icon">0'+(i+1)+'</span><div class="row-main"><strong>'+r+'</strong></div></div>').join('')+'</div>'
+      +profileLine()
+      +'<div class="zone-actions"><button type="button" class="primary-btn" id="zoneCatalogBtn">Katalógus</button>'
+      +'<button type="button" class="ghost-btn" id="zoneDtcBtn">Hibakódok</button>'
+      +(z.fluids?'<button type="button" class="ghost-btn" id="zoneFluidsBtn">Folyadékok és adatok</button>':'')
+      +'</div>';
+    const jump=(page,sel,val)=>{go(page);if(sel&&val){const t=$(sel);if(t){t.value=val;t.dispatchEvent(new Event('input',{bubbles:true}));}}};
+    const cb=$('#zoneCatalogBtn');if(cb)cb.onclick=()=>jump('catalog','#catalogSearch',z.catalog||z.label);
+    const db=$('#zoneDtcBtn');if(db)db.onclick=()=>jump('diagnostics','#dtcSearch',z.dtc||z.label);
+    const fb=$('#zoneFluidsBtn');if(fb)fb.onclick=()=>go('fluids');
+  }
+  function renderHotspots(){
+    img.src=VIEW_IMG[view][0];img.alt=VIEW_IMG[view][1];
+    hsBox.innerHTML=Object.entries(ZONES).filter(([,z])=>z.views[view]).map(([key,z])=>{
+      const [x,y,dir]=z.views[view];
+      const dim=layer!=='all'&&z.layer!==layer;
+      return '<button type="button" class="hotspot'+(dir==='below'?' label-below':'')+(key===selected?' selected':'')+(dim?' dim':'')+'" data-zone="'+key+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+z.title+'" aria-pressed="'+(key===selected)+'"><span class="hs-label">'+z.label+'</span></button>';
+    }).join('');
+    hsBox.querySelectorAll('[data-zone]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.zone)));
+    list.innerHTML=Object.entries(ZONES).map(([key,z])=>'<button type="button" data-zone-list="'+key+'" class="'+(key===selected?'active':'')+'">'+z.label+'</button>').join('');
+    list.querySelectorAll('[data-zone-list]').forEach(b=>b.addEventListener('click',()=>{
+      const key=b.dataset.zoneList;
+      if(!ZONES[key].views[view]){const v=Object.keys(ZONES[key].views)[0];setView(v);}
+      select(key);
+    }));
+  }
+  function select(key){selected=key;renderHotspots();renderDetail();}
+  function setView(v){
+    view=v;
+    $$('.view-switch button').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});
+    if(!ZONES[selected].views[view])selected=Object.keys(ZONES).find(k=>ZONES[k].views[view]);
+    renderHotspots();renderDetail();
+  }
+  $$('.view-switch button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  $$('#layerChips button').forEach(b=>b.addEventListener('click',()=>{
+    layer=b.dataset.layer;
+    $$('#layerChips button').forEach(x=>x.classList.toggle('active',x===b));
+    renderHotspots();
+  }));
+  const zoomBtn=$('#xrayZoom'),stage=$('#xrayStage');
+  if(zoomBtn&&stage)zoomBtn.addEventListener('click',()=>{
+    const on=stage.classList.toggle('zoomed');
+    zoomBtn.setAttribute('aria-pressed',on?'true':'false');
+    zoomBtn.textContent=on?'Nagyítás kikapcsolása':'Nagyítás';
+  });
+  const listBtn=$('#zoneListToggle');
+  if(listBtn)listBtn.addEventListener('click',()=>{
+    const open=list.hidden;list.hidden=!open;
+    listBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  window.__selectZone=function(key){if(ZONES[key]){if(!ZONES[key].views[view])setView(Object.keys(ZONES[key].views)[0]);select(key);}};
+  renderHotspots();renderDetail();
 })();
 
 /* Élő találatok a kezdőlapi keresőben */

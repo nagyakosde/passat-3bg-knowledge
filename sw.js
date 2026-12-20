@@ -1,9 +1,9 @@
-const CACHE = 'passat-3bg-nexus-r12';
+const CACHE = 'passat-3bg-nexus-r13';
 const FILES = [
   './','./index.html','./manifest.webmanifest',
   './passat-variant.webp','./passat-sedan.webp','./wireframe-car.webp',
   './module-engine.webp','./module-brakes.webp','./module-turbo.webp','./module-electrical.webp','./module-body.webp',
-  './icon-192.png','./icon-512.png'
+  './icon-192.png','./icon-512.png','./xray-side.svg','./xray-front.svg','./xray-bay.svg'
 ];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil((async () => { for (const key of await caches.keys()) if ((key.startsWith('passat-3bg-nexus-') || key.startsWith('p3bg-')) && key !== CACHE) await caches.delete(key); await self.clients.claim(); })()));
