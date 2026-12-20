@@ -1,9 +1,9 @@
-const CACHE = 'passat-3bg-nexus-r25';
+const CACHE = 'passat-3bg-nexus-r26';
 const FILES = [
   './','./index.html','./manifest.webmanifest',
   './passat-variant.webp','./passat-sedan.webp','./wireframe-car.webp',
   './module-engine-hq.svg','./module-brakes-hq.svg','./module-turbo-hq.svg','./module-electrical-hq.svg','./module-body-hq.svg',
-  './xray-side.svg','./xray-front.svg','./xray-bay.svg',
+  './nagy-obd-muszerfal.svg','./xray-side.svg','./xray-front.svg','./xray-bay.svg',
   './icon-192.png','./icon-512.png'
 ];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())));
