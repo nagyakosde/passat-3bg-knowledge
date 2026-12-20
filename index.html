@@ -310,7 +310,7 @@ img,svg,video{max-width:100%}
 .hs-label{width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;text-align:center}
 @media(max-width:480px){.hs-label{font-size:10px;padding:3px 8px}}
 
-/* KIADÁS 26: teljes mobilos vizuális audit – örökölt óriás betűk, levágódó ikonok, asztali nézetű telefon arányai */
+/* KIADÁS 27: teljes mobilos vizuális audit – örökölt óriás betűk, levágódó ikonok, asztali nézetű telefon arányai */
 .row-tag{font-size:10px;font-weight:700;letter-spacing:.06em;color:#79d8fa;border:1px solid #1b668a;border-radius:20px;padding:5px 9px;line-height:1.4;max-width:100%;overflow-wrap:anywhere}
 .list-row .row-icon{font:800 11px Inter,sans-serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
 .panel-head .panel-icon{font-size:15px}
@@ -461,14 +461,14 @@ img,svg,video{max-width:100%}
  .legal-note{font-size:3.1vw;margin:0 0 5vw;padding:4vw;border-radius:3.3vw}
  .pwa-bar{font-size:3.6vw;left:4vw;right:4vw;bottom:24vw;padding:3.6vw;border-radius:4vw}
 }
-/* KIADÁS 26: kezdőlapi hotspot-feliratok szétterítése, hogy ne takarják egymást */
+/* KIADÁS 27: kezdőlapi hotspot-feliratok szétterítése, hogy ne takarják egymást */
 .hotspot[data-part="karosszeria"] .hs-label{transform:translateX(-95%)}
 .hotspot[data-part="elektromos"] .hs-label{transform:translateX(-35%);bottom:calc(100% + 30px)}
 .hotspot[data-part="turbo"] .hs-label{transform:translateX(-75%)}
 .hotspot[data-part="valto"] .hs-label{bottom:auto;top:calc(100% + 7px);transform:translateX(-50%)}
 .hotspot[data-part="motor"] .hs-label{bottom:auto;top:calc(100% + 7px);transform:translateX(-65%)}
 .hotspot[data-part="fek"] .hs-label{bottom:auto;top:calc(100% + 7px);transform:translateX(-15%)}
-/* KIADÁS 26: kisebb kezdőlapi feliratok, végleges szétterítés */
+/* KIADÁS 27: kisebb kezdőlapi feliratok, végleges szétterítés */
 .hotspot[data-part] .hs-label{font-size:2vw;padding:.7vw 1.5vw;border-radius:1.6vw}
 .hotspot[data-part="felfuggesztes"] .hs-label{transform:translateX(-85%)}
 .hotspot[data-part="karosszeria"] .hs-label{bottom:auto;top:calc(100% + 7px);transform:translateX(-80%)}
@@ -478,17 +478,20 @@ img,svg,video{max-width:100%}
 .hotspot[data-part="motor"] .hs-label{transform:translateX(-30%);top:calc(100% + 2px)}
 .hotspot[data-part="fek"] .hs-label{transform:translateX(-55%);top:calc(100% + 30px)}
 @media (max-width:760px){.hotspot[data-part] .hs-label{font-size:10px;padding:3px 7px;border-radius:7px}}
-/* KIADÁS 26: hely a Motor és Turbó felirat között */
+/* KIADÁS 27: hely a Motor és Turbó felirat között */
 .hotspot[data-part="turbo"] .hs-label{bottom:calc(100% + 22px);transform:translateX(-40%)}
 .hotspot[data-part="motor"] .hs-label{top:calc(100% + 18px);transform:translateX(-5%)}
-/* KIADÁS 26: kisebb kezdőlapi pontok, hogy ne érjenek össze */
+/* KIADÁS 27: kisebb kezdőlapi pontok, hogy ne érjenek össze */
 .hotspot[data-part]{width:4.6vw;height:4.6vw;min-width:20px;min-height:20px}
 @media (max-width:760px){.hotspot[data-part]{width:20px;height:20px}}
-/* KIADÁS 26: Nagy OBD képernyőkép telefonkeretben */
+/* KIADÁS 27: Nagy OBD képernyőkép telefonkeretben */
 .obd-shot{margin:16px auto 6px;max-width:300px;text-align:center}
 .obd-shot img{width:100%;height:auto;display:block;border:2px solid #1d5f86;border-radius:26px;box-shadow:0 0 24px rgba(0,180,255,.25)}
 .obd-shot figcaption{margin-top:10px;font-size:13px;color:#9fd8f2;letter-spacing:.04em}
 @media (max-width:480px){.obd-shot{max-width:260px}}
+/* KIADÁS 27: nagyobb Nagy OBD illusztráció */
+.obd-shot{max-width:380px}
+@media (max-width:760px){.obd-shot{max-width:min(92vw,360px)}}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
@@ -518,7 +521,7 @@ img,svg,video{max-width:100%}
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 26<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 27<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
@@ -655,7 +658,7 @@ img,svg,video{max-width:100%}
   <div class="glass-panel content-panel"><h2>LETÖLTÉS</h2>
    <a class="primary-btn obd-download-btn" id="obdDownloadBtn" href="https://github.com/nagyakosde/nagy-obd/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Letöltés Androidra (APK)</span></a>
    <p class="obd-version-info" id="obdVersionInfo">Legújabb verzió keresése…</p>
-   <figure class="obd-shot"><img src="nagy-obd-muszerfal.svg" alt="A Nagy OBD műszerfala Passat B5.5 Variant autóprofillal, fordulatszám- és sebességmérővel" loading="lazy" width="720" height="1394"><figcaption>A Nagy OBD műszerfala</figcaption></figure>
+   <figure class="obd-shot"><img src="nagy-obd-muszerfal.svg" alt="A Nagy OBD műszerfala Passat B5.5 Variant autóprofillal, fordulatszám- és sebességmérővel" loading="lazy" width="720" height="1389"><figcaption>A Nagy OBD műszerfala</figcaption></figure>
    <div class="info-box" style="margin-top:14px"><strong>Frissítés az alkalmazáson belül</strong><p class="muted small" style="margin:6px 0 0">Új verzió megjelenésekor nem kell újra letöltened innen az APK-t: a frissítést magában az alkalmazásban, a megjelölt helyen tudod letölteni — <b>fent középen, a fejlécben lévő frissítés ikonra</b> koppintva (a NAGY OBD logó és az OBD II állapotjelző között). Új verziónál az ikon jelzi a frissítést.</p></div>
    <div class="obd-feature-list">
     <div class="list-row"><div class="row-main"><strong>Élő adatok</strong><small>Fordulatszám, sebesség, hűtővíz-hőmérséklet, akkufeszültség és további mérőértékek valós időben.</small></div></div>
@@ -686,7 +689,7 @@ img,svg,video{max-width:100%}
   </ol>
  </div>
 </section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 26</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 27</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 <div class="legal-note">A PASSAT NEXUS független, rajongói tudástár: <strong>nem hivatalos Volkswagen-oldal</strong>, a Volkswagen AG-val nem áll kapcsolatban. A Volkswagen és a Passat a Volkswagen AG védjegyei. A műszaki adatok tájékoztató jellegűek; javítás előtt mindig a járműhöz tartozó gyári dokumentáció az irányadó. A katalógusban szereplő kupon reklám. <button class="legal-link" type="button" data-go="sources">Adatkezelési tájékoztató</button></div>
 </main></div>
 <div class="pwa-bar" id="pwaBar" hidden><span id="pwaBarText"></span><span style="display:flex;gap:8px;flex:none"><button class="primary-btn" type="button" id="pwaBarAction">Telepítés</button><button class="ghost-btn" type="button" id="pwaBarClose" aria-label="Bezárás">×</button></span></div>
