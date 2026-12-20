@@ -251,6 +251,53 @@
 .obd-steps li{display:flex;gap:13px;align-items:flex-start;padding:12px 14px;border:1px solid #143d57;background:#061522;border-radius:5px 12px 5px 12px;color:#c5e2f1;font-size:13px}
 .obd-steps li:before{counter-increment:obdstep;content:counter(obdstep);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(120deg,#0877b6,#073758);border:1px solid #168dc0;color:#fff;font-weight:800;font-size:12px}
 .obd-steps b{color:#fff}
+
+/* KIADÁS 16: mobil vízszintes túlcsordulás javítása (Facebook böngésző, 320-390px) */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%}
+.list-row{flex-wrap:wrap}
+.list-row .row-main{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.list-row .row-tag{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.45;text-align:left}
+.catalog-category-trigger{flex-wrap:wrap}
+.catalog-category-trigger .row-tag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.catalog-category-trigger .category-count{white-space:normal}
+.spec-row{flex-wrap:wrap}
+.spec-row>*{min-width:0;overflow-wrap:anywhere}
+.page-title{flex-wrap:wrap}
+.page-title>div{min-width:0}
+.page-title .row-tag{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.table-wrap{max-width:100%;overflow-x:auto}
+.chip,.layer-chips button,.view-switch button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.btn-row>*{max-width:100%}
+.primary-btn,.outline-btn,.ghost-btn{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.catalog-category-products{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.catalog-product,.fitment-card,.glass-panel,.content-panel{min-width:0;overflow-wrap:anywhere}
+.drawer{max-width:100vw}
+.hotspot .hs-label{max-width:34vw;white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .main{padding-left:14px;padding-right:14px}
+ .content-panel{padding:14px}
+ .list-row{gap:9px;padding:11px}
+ .list-row .row-tag{flex:1 1 100%;margin-left:43px}
+ .list-row:not(:has(.row-icon)) .row-tag{margin-left:0}
+ .catalog-category-trigger .row-tag{flex:0 1 auto;margin-left:auto}
+ table{min-width:460px;font-size:10px}
+ th,td{padding:8px 7px}
+ .brand{font-size:21px}
+ .app-header{gap:10px;padding:0 12px}
+ .hero-copy{padding:30px 18px 70px;max-width:100%}
+ .view-switch button{font-size:13px;padding:11px 4px}
+ .layer-chips button{font-size:12px;padding:9px 12px}
+ .bottom-nav-btn{min-width:0;overflow-wrap:anywhere}
+ .footer{flex-direction:column}
+}
+@media(max-width:380px){
+ .brand{font-size:18px}
+ .brand small{letter-spacing:.18em}
+ .vw-mark{width:42px;height:42px;font-size:17px}
+ .list-row .row-main{flex-basis:120px}
+ .hotspot .hs-label{font-size:9px;max-width:30vw}
+}
 </style>
 <meta name="passat-nexus-fluid-db" content="B5-B5.5 expanded fluid database 2026-11-24"><!-- PASSAT NEXUS FLUID DB REVISION 2026-11-24 -->
 </head>
@@ -280,7 +327,7 @@
  <button class="nav-btn" data-page="service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/><path d="m16 3 2 2"/></svg>Karbantartás / szerviz</button>
  <button class="nav-btn" data-page="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Járműprofil</button>
  <button class="nav-btn" data-page="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h8"/></svg>Gyári források</button>
- <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 15<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
+ <div class="sidebar-spacer"></div><div class="side-foot">PASSAT NEXUS · KIADÁS 16<br>HELYI ADATMENTÉS · OFFLINE KÉSZ</div>
 </aside>
 <main class="main">
 <section class="page active" id="page-home">
@@ -445,7 +492,7 @@
   </ol>
  </div>
 </section>
-<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 15</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
+<div class="footer"><span>PASSAT NEXUS · B5 / B5.5 MŰSZAKI KÖZPONT · KIADÁS 16</span><span>AZ ADATOK ÉS A PROFIL HELYBEN TÁROLÓDNAK · © NEXUS</span></div>
 <div class="legal-note">A PASSAT NEXUS független, rajongói tudástár: <strong>nem hivatalos Volkswagen-oldal</strong>, a Volkswagen AG-val nem áll kapcsolatban. A Volkswagen és a Passat a Volkswagen AG védjegyei. A műszaki adatok tájékoztató jellegűek; javítás előtt mindig a járműhöz tartozó gyári dokumentáció az irányadó. A katalógusban szereplő kupon reklám. <button class="legal-link" type="button" data-go="sources">Adatkezelési tájékoztató</button></div>
 </main></div>
 <div class="pwa-bar" id="pwaBar" hidden><span id="pwaBarText"></span><span style="display:flex;gap:8px;flex:none"><button class="primary-btn" type="button" id="pwaBarAction">Telepítés</button><button class="ghost-btn" type="button" id="pwaBarClose" aria-label="Bezárás">×</button></span></div>
